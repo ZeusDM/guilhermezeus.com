@@ -135,6 +135,9 @@ a.row:hover, a.row:focus-visible { background: var(--yellow); }
 .row .title { display: block; font-weight: 700; line-height: 1.35; }
 .row .title ~ .links { display: flex; }
 .row .detail { display: block; font-size: 14.5px; color: var(--muted); }
+/* Education: details and thesis links share the second line */
+.row .detail.inline { display: inline; }
+.row .detail.inline ~ .links { display: inline-flex; gap: 0 10px; margin-left: 10px; font-size: 13.5px; }
 /* Sub-lists (courses, olympiad roles): name on the left, when on the right */
 .row .sub { grid-column: 1 / -1; margin-top: 6px; padding-left: 14px; border-left: 2px solid var(--gold); font-size: 14.5px; }
 .sub li { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 18px; padding: 2px 0; }
