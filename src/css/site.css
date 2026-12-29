@@ -42,7 +42,30 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .affil { margin: 0 0 12px; font-size: 15.5px; color: #333; }
 .uw { display: block; width: fit-content; color: var(--ink); font-weight: 600; text-decoration: none; }
 .uw:hover { text-decoration: underline; }
-.bio { font-size: 16px; line-height: 1.55; margin: 0 0 18px; }
+.intro nav { margin-top: 20px; }
+/* The "?" beside the family name, with the note on how to cite it */
+.intro h1 { position: relative; }
+.help button {
+  width: 22px; height: 22px; padding: 0; vertical-align: 3px; cursor: help;
+  border: 2px solid var(--ink); background: var(--yellow); color: var(--ink);
+  font: 800 13px/1 inherit; font-family: inherit;
+}
+.tip {
+  display: none; position: absolute; left: 0; top: 100%; z-index: 1; width: min(320px, 100%);
+  padding: 10px 12px; background: var(--card); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+  font-size: 14px; font-weight: 400; letter-spacing: 0; line-height: 1.5;
+}
+.help:hover .tip, .help.open .tip, .help button:focus-visible + .tip { display: block; }
+
+/* Second card under the front page: research sentence and addresses */
+.about { margin-top: 28px; }
+.bio { font-size: 16px; line-height: 1.55; margin: 0 0 16px; }
+.addresses {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 28px;
+  padding-top: 12px; border-top: 1.5px solid var(--rule); font-size: 14.5px;
+}
+.addresses address { font-style: normal; color: var(--muted); }
+.addresses p { display: flex; flex-direction: column; margin: 0; }
 .button.primary {
   display: flex; justify-content: space-between; padding: 14px 18px; font-size: 19px;
   background: var(--blue); color: #fff; box-shadow: 3px 3px 0 var(--ink);

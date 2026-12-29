@@ -8,6 +8,7 @@ This repo is public: never commit private material to it.
 - WebC: pass objects to components with `:@prop="expr"`; `:attr` renders an HTML attribute. Don't use `webc:root="override"` in components that take props. Add `webc:keep` to `<link rel="stylesheet">`. No HTML comments in components (they are copied into the output).
 - All sorting, grouping and joins between records go in `lib/views.js`. Templates only print fields.
 - Records live in a separate private repo (`RECORDS_DIR`, default `../guilhermezeus-records`). Only the folders listed in `lib/records.js` (`TYPES`) are read.
+- Personal details (bio, addresses, links) come from `profile.yaml` in the records repo. Don't hardcode them.
 - Text fields allow math plus the fixed LaTeX subset in `lib/latex.js`. Don't add commands to it without being asked.
 - Files with permanent addresses (PDFs, photo) live in `static/`. Never rename or remove one.
 - A translated page sets `translated: true` and writes each block twice, with `data-lang` and `lang`

@@ -3,34 +3,70 @@ layout: base.webc
 translated: true
 home: true
 ---
-<img class="photo" src="/img/me.jpg" alt="Guilherme Zeus Dantas e Moura">
-
-<div class="intro">
-  <h1>Guilherme Zeus<br>Dantas e Moura</h1>
-  <p class="affil">
-    <span data-lang="en" lang="en">PhD student in <a href="https://uwaterloo.ca/combinatorics-and-optimization">Combinatorics &amp; Optimization</a></span>
-    <span data-lang="pt" lang="pt">Doutorando em <a href="https://uwaterloo.ca/combinatorics-and-optimization">Combinatória &amp; Otimização</a></span>
-    <a class="uw" href="https://uwaterloo.ca">University of Waterloo</a>
+<main class="card home">
+  <p class="switcher">
+    <button type="button" data-pick="en" lang="en">English</button>
+    <button type="button" data-pick="pt" lang="pt">Português</button>
   </p>
-  <p class="bio" data-lang="en" lang="en">I work in algebraic and bijective combinatorics, with a focus on
-    <a href="https://www.symmetricfunctions.com/macdonaldEperm.htm">permuted-basement nonsymmetric Macdonald polynomials</a>,
-    advised by <a href="https://www.math.uwaterloo.ca/~omandels/">Olya Mandelshtam</a>.</p>
-  <p class="bio" data-lang="pt" lang="pt">Pesquiso combinatória algébrica e bijetiva, em especial os
-    <a href="https://www.symmetricfunctions.com/macdonaldEperm.htm">polinômios de Macdonald não simétricos com base permutada</a>,
-    com orientação de <a href="https://www.math.uwaterloo.ca/~omandels/">Olya Mandelshtam</a>.</p>
+  <img class="photo" src="/img/me.jpg" :alt="$data.site.profile.name">
 
-  <nav>
-    <a class="button primary" href="/publications/">
-      <span data-lang="en" lang="en">Publications</span><span data-lang="pt" lang="pt">Publicações</span>
-      <span aria-hidden="true">&rarr;</span>
-    </a>
-    <p class="second">
-      <a class="button cv" href="/cv/">CV</a>
-      <a class="button" :href="`mailto:${$data.me.email}`"><span data-lang="en" lang="en">Email</span><span data-lang="pt" lang="pt">E-mail</span></a>
+  <div class="intro">
+    <h1><span @text="$data.site.profile.name_lines[0]"></span><br><span @text="$data.site.profile.name_lines[1]"></span>
+      <span class="help">
+        <button type="button" aria-label="How to cite my name" aria-describedby="name-note">?</button>
+        <span class="tip" id="name-note" role="tooltip">
+          <span data-lang="en" lang="en" @raw="$data.site.profile.name_note.en"></span>
+          <span data-lang="pt" lang="pt" @raw="$data.site.profile.name_note.pt"></span>
+        </span>
+      </span>
+    </h1>
+    <p class="affil">
+      <span data-lang="en" lang="en" @raw="$data.site.profile.position.en"></span>
+      <span data-lang="pt" lang="pt" @raw="$data.site.profile.position.pt"></span>
+      <a class="uw" :href="$data.site.profile.institution.url" @text="$data.site.profile.institution.name"></a>
     </p>
-    <p class="quiet">
-      <a href="/coursework/"><span data-lang="en" lang="en">Coursework</span><span data-lang="pt" lang="pt">Disciplinas</span></a>
-      <a href="/olympiads/"><span data-lang="en" lang="en">Olympiads</span><span data-lang="pt" lang="pt">Olimpíadas</span></a>
+
+    <nav>
+      <a class="button primary" href="/publications/">
+        <span data-lang="en" lang="en">Publications</span><span data-lang="pt" lang="pt">Publicações</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+      <p class="second">
+        <a class="button cv" href="/cv/">CV</a>
+        <a class="button" :href="`mailto:${$data.site.profile.emails[0]}`"><span data-lang="en" lang="en">Email</span><span data-lang="pt" lang="pt">E-mail</span></a>
+      </p>
+      <p class="quiet">
+        <a href="/coursework/"><span data-lang="en" lang="en">Coursework</span><span data-lang="pt" lang="pt">Disciplinas</span></a>
+        <a href="/olympiads/"><span data-lang="en" lang="en">Olympiads</span><span data-lang="pt" lang="pt">Olimpíadas</span></a>
+      </p>
+    </nav>
+  </div>
+</main>
+
+<aside class="card about">
+  <p class="bio" data-lang="en" lang="en" @raw="$data.site.profile.bio.en"></p>
+  <p class="bio" data-lang="pt" lang="pt" @raw="$data.site.profile.bio.pt"></p>
+  <div class="addresses">
+    <address>
+      <template webc:for="l of $data.site.profile.address" webc:nokeep><span @text="l"></span><br></template>
+      <span data-lang="en" lang="en">Office</span><span data-lang="pt" lang="pt">Sala</span> <span @text="$data.site.profile.office"></span>
+    </address>
+    <p>
+      <a webc:for="e of $data.site.profile.emails" :href="`mailto:${e}`" @text="e"></a>
     </p>
-  </nav>
-</div>
+  </div>
+</aside>
+
+<script webc:keep>
+  // The "?" by the name: click keeps the note open; click elsewhere or Escape closes it.
+  (() => {
+    const help = document.querySelector(".help");
+    const button = help.querySelector("button");
+    addEventListener("click", (e) => {
+      help.classList.toggle("open", button.contains(e.target) ? !help.classList.contains("open") : help.contains(e.target));
+    });
+    addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { help.classList.remove("open"); button.blur(); }
+    });
+  })();
+</script>

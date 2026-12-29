@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico">
   <title @text="$data.title ? `${$data.title} · Guilherme Zeus Dantas e Moura` : 'Guilherme Zeus Dantas e Moura'"></title>
   <link rel="stylesheet" href="/css/katex.min.css" webc:keep>
   <link rel="stylesheet" href="/css/site.css" webc:keep>
@@ -27,11 +28,9 @@
   </script>
 </head>
 <body>
-  <main :class="$data.home ? 'card home' : 'card'">
-    <p class="switcher" webc:if="$data.translated">
-      <button type="button" data-pick="en" lang="en">English</button>
-      <button type="button" data-pick="pt" lang="pt">Português</button>
-    </p>
+  <!-- The front page lays out its own cards; every other page is one card. -->
+  <template webc:if="$data.home" @raw="content" webc:nokeep></template>
+  <main class="card" webc:else>
     <template @raw="content" webc:nokeep></template>
   </main>
 </body>
