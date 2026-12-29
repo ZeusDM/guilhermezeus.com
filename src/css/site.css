@@ -137,10 +137,10 @@ a.row:hover, a.row:focus-visible { background: var(--yellow); }
 .row .detail { display: block; font-size: 14.5px; color: var(--muted); }
 .row ul { font-size: 14.5px; color: #333; padding-left: 14px; border-left: 2px solid var(--gold); margin-top: 5px; }
 .when { color: var(--muted); font-size: 13.5px; line-height: 1.75; font-variant-numeric: tabular-nums; text-align: right; }
-/* Talks: a red "play" triangle marks a talk, a yellow square a poster. Plain
+/* Talks: a blue circle marks a talk, a yellow square a poster. Plain
    text; only the small resource links are underlined. */
 .mark { display: inline-block; width: 9px; height: 9px; }
-.mark.talk { height: 11px; background: #dc2626; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.mark.talk { border-radius: 50%; background: var(--blue); }
 .mark.poster { background: var(--gold); border: 1.5px solid var(--ink); }
 /* The section heading, with the key to the marks at its right end */
 .talks-heading {
