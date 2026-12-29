@@ -24,7 +24,7 @@ export default function (eleventyConfig) {
   // nginx redirect rules, written next to the site (not inside it).
   eleventyConfig.on("eleventy.after", ({ results }) => {
     const { redirects } = globalThis.__siteViews ?? { redirects: [] };
-    const moved = [{ from: "/research/", to: "/publications/" }, { from: "/awards/", to: "/cv/" }, ...redirects];
+    const moved = [{ from: "/research/", to: "/publications/" }, { from: "/awards/", to: "/cv/" }, { from: "/activities/", to: "/cv/" }, { from: "/courses/", to: "/coursework/" }, ...redirects];
     // Match with and without the trailing slash.
     const rules = moved.map((r) =>
       `location ~ ^${r.from.slice(0, -1).replace(/\./g, "\\.")}/?$ { return 301 ${r.to}; }`).join("\n");
