@@ -31,8 +31,6 @@ home: true
     <p class="quiet">
       <a href="/coursework/"><span data-lang="en" lang="en">Coursework</span><span data-lang="pt" lang="pt">Disciplinas</span></a>
       <a href="/olympiads/"><span data-lang="en" lang="en">Olympiads</span><span data-lang="pt" lang="pt">Olimpíadas</span></a>
-      <a href="https://combinatorics.chat/">combinatorics.chat</a>
-      <a href="https://sites.google.com/view/gocc-combinatorics">GOCC</a>
     </p>
   </nav>
 </div>
