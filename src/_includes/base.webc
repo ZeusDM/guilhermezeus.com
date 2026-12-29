@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-show="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title @text="$data.title ? `${$data.title} · Guilherme Zeus Dantas e Moura` : 'Guilherme Zeus Dantas e Moura'"></title>
+  <link rel="stylesheet" href="/css/katex.min.css" webc:keep>
+  <link rel="stylesheet" href="/css/site.css" webc:keep>
+  <script webc:if="$data.translated" webc:keep>
+    // Order: ?lang (this load only), the saved choice, the browser's language, English.
+    (() => {
+      const known = ["en", "pt"];
+      const pick = (l) => known.find((k) => (l || "").toLowerCase().startsWith(k));
+      let saved;
+      try { saved = localStorage.getItem("lang"); } catch {}
+      const lang = pick(new URLSearchParams(location.search).get("lang")) || pick(saved)
+        || (navigator.languages || []).map(pick).find(Boolean) || "en";
+      const show = (l) => { document.documentElement.dataset.show = l; document.documentElement.lang = l; };
+      show(lang);
+      addEventListener("click", (e) => {
+        const l = e.target.dataset && e.target.dataset.pick;
+        if (!l) return;
+        show(l);
+        try { localStorage.setItem("lang", l); } catch {}
+      });
+    })();
+  </script>
+</head>
+<body>
+  <main>
+    <p class="switcher" webc:if="$data.translated">
+      <button type="button" data-pick="en" lang="en">English</button>
+      <button type="button" data-pick="pt" lang="pt">Português</button>
+    </p>
+    <template @raw="content" webc:nokeep></template>
+  </main>
+</body>
+</html>

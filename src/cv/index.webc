@@ -1,0 +1,28 @@
+---
+layout: base.webc
+title: CV
+---
+<p class="back"><a href="/">Guilherme Zeus Dantas e Moura</a></p>
+<h1>Curriculum Vitae</h1>
+<p><span @text="$data.me.name"></span><br>
+  PhD student, Combinatorics &amp; Optimization, University of Waterloo<br>
+  <span class="contacts"><a webc:for="l of $data.me.cvLinks" :href="l.url" @text="l.label"></a></span></p>
+
+<template webc:for="s of $data.site.cvSections.before" webc:nokeep><cv-section :@section="s"></cv-section></template>
+
+<section>
+  <h2>Talks and posters</h2>
+  <div class="cv-talk" webc:for="g of $data.site.cvTalks">
+    <h3 @raw="g.titleHtml"></h3>
+    <ul>
+      <template webc:for="t of g.items" webc:nokeep><talk-line :@talk="t"></talk-line></template>
+    </ul>
+  </div>
+</section>
+
+<template webc:for="s of $data.site.cvSections.after" webc:nokeep><cv-section :@section="s"></cv-section></template>
+
+<section>
+  <h2>Languages</h2>
+  <p>Fluent in English, native speaker of Portuguese.</p>
+</section>

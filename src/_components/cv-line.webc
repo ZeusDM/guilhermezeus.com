@@ -1,0 +1,1 @@
+<li><a webc:if="entry.url" :href="entry.url" @raw="entry.titleHtml"></a><span webc:else @raw="entry.titleHtml"></span><span webc:if="entry.detail" @text="`. ${entry.detail}`"></span><span webc:if="entry.date" class="when" @text="entry.date"></span> <link-list :@links="entry.links"></link-list><ul webc:if="entry.sub.length"><li webc:for="s of entry.sub" @text="s"></li></ul></li>

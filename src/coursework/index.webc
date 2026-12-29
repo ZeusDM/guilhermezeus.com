@@ -1,0 +1,15 @@
+---
+layout: base.webc
+title: Coursework
+---
+<p class="back"><a href="/">Guilherme Zeus Dantas e Moura</a></p>
+<h1>Coursework</h1>
+<ul>
+  <template webc:for="c of $data.site.coursework.mathematics" webc:nokeep><course-line :@course="c"></course-line></template>
+</ul>
+<details class="more" webc:if="$data.site.coursework.more.length">
+  <summary>Show more</summary>
+  <ul>
+    <template webc:for="c of $data.site.coursework.more" webc:nokeep><course-line :@course="c"></course-line></template>
+  </ul>
+</details>

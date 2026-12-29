@@ -1,0 +1,35 @@
+---
+layout: base.webc
+translated: true
+---
+<header class="front">
+  <div>
+    <h1>Guilherme Zeus Dantas e Moura</h1>
+    <p data-lang="en" lang="en">PhD student, Combinatorics &amp; Optimization, University of Waterloo<br>
+      Advised by <a href="https://www.math.uwaterloo.ca/~omandels/">Olya Mandelshtam</a></p>
+    <p data-lang="pt" lang="pt">Doutorando em Combinatória &amp; Otimização, University of Waterloo<br>
+      Orientado por <a href="https://www.math.uwaterloo.ca/~omandels/">Olya Mandelshtam</a></p>
+  </div>
+  <img src="/img/me.jpg" alt="Guilherme Zeus Dantas e Moura" width="160">
+</header>
+
+<p data-lang="en" lang="en">My research is in algebraic and bijective combinatorics, with a focus on
+  <a href="https://www.symmetricfunctions.com/macdonaldEperm.htm">permuted-basement nonsymmetric Macdonald polynomials</a>
+  and related topics in symmetric function theory.</p>
+<p data-lang="pt" lang="pt">Pesquiso combinatória algébrica e bijetiva, em especial os
+  <a href="https://www.symmetricfunctions.com/macdonaldEperm.htm">polinômios de Macdonald não simétricos com base permutada</a>
+  e temas relacionados da teoria das funções simétricas.</p>
+
+<nav>
+  <p class="primary"><a href="/publications/"><span data-lang="en" lang="en">Publications</span><span data-lang="pt" lang="pt">Publicações</span></a></p>
+  <p class="secondary-links">
+    <a href="/cv/">CV</a> ·
+    <a :href="`mailto:${$data.me.email}`"><span data-lang="en" lang="en">Email</span><span data-lang="pt" lang="pt">E-mail</span></a>
+  </p>
+  <p class="quiet">
+    <a href="/coursework/"><span data-lang="en" lang="en">Coursework</span><span data-lang="pt" lang="pt">Disciplinas</span></a> ·
+    <a href="/olympiads/"><span data-lang="en" lang="en">Olympiads</span><span data-lang="pt" lang="pt">Olimpíadas</span></a> ·
+    <a href="https://combinatorics.chat/">combinatorics.chat</a> ·
+    <a href="https://sites.google.com/view/gocc-combinatorics">GOCC</a>
+  </p>
+</nav>

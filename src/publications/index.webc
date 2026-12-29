@@ -1,0 +1,14 @@
+---
+layout: base.webc
+title: Publications
+---
+<p class="back"><a href="/">Guilherme Zeus Dantas e Moura</a></p>
+<h1>Publications</h1>
+<ol class="pubs">
+  <li webc:for="p of $data.site.publications">
+    <a :href="p.url" class="title" @raw="p.titleHtml"></a><br>
+    <span @raw="p.authorsHtml"></span>.
+    <span @text="p.venue"></span>, <span @text="p.dateText"></span>.
+    <link-list :@links="p.links"></link-list>
+  </li>
+</ol>

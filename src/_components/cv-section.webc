@@ -1,0 +1,8 @@
+<section>
+  <h2 @text="section.heading"></h2>
+  <ul><template webc:for="l of section.lines" webc:nokeep><cv-line :@entry="l"></cv-line></template></ul>
+  <details class="more" webc:if="section.more.length">
+    <summary>Show more</summary>
+    <ul><template webc:for="l of section.more" webc:nokeep><cv-line :@entry="l"></cv-line></template></ul>
+  </details>
+</section>

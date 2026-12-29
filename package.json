@@ -1,0 +1,21 @@
+{
+  "name": "guilhermezeus.com",
+  "version": "1.0.0",
+  "description": "Personal website of Guilherme Zeus Dantas e Moura",
+  "scripts": {
+    "check": "node bin/check.js",
+    "build": "npm run check && eleventy",
+    "serve": "eleventy --serve"
+  },
+  "type": "module",
+  "dependencies": {
+    "@11ty/eleventy": "^3.2.0",
+    "@11ty/eleventy-plugin-webc": "^0.11.2",
+    "@retorquere/bibtex-parser": "^17.1.1",
+    "ajv": "^8.21.0",
+    "js-yaml": "^5.6.2",
+    "katex": "^0.19.4",
+    "markdown-it": "^14.4.1"
+  },
+  "private": true
+}

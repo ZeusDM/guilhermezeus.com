@@ -1,0 +1,17 @@
+# Website repo: notes for AI helpers
+
+The plan behind this site is `site-plan.md` in the private records repo. Read it before structural changes.
+This repo is public: never commit private material to it.
+
+- Eleventy v3, ESM only: `eleventy.config.js` with `export default`, `"type": "module"`. Never `.eleventy.js`, `module.exports` or `require()`.
+- Templates: WebC (`@11ty/eleventy-plugin-webc`) for layouts and components, Markdown for prose pages. Never put Nunjucks or Liquid syntax in `.webc` files.
+- WebC: pass objects to components with `:@prop="expr"`; `:attr` renders an HTML attribute. Don't use `webc:root="override"` in components that take props. Add `webc:keep` to `<link rel="stylesheet">`. No HTML comments in components (they are copied into the output).
+- All sorting, grouping and joins between records go in `lib/views.js`. Templates only print fields.
+- Records live in a separate private repo (`RECORDS_DIR`, default `../guilhermezeus-records`). Only the folders listed in `lib/records.js` (`TYPES`) are read.
+- Text fields allow math plus the fixed LaTeX subset in `lib/latex.js`. Don't add commands to it without being asked.
+- Files with permanent addresses (PDFs, photo) live in `static/`. Never rename or remove one.
+- A translated page sets `translated: true` and writes each block twice, with `data-lang` and `lang`
+  set to `en` and `pt`. Untranslated pages have neither.
+- Errata are fetched from the publication's GitHub repo at build time (`lib/errata.js`), so
+  `npm run build` needs network access.
+- After any change, run `npm run build`. It runs the records check first; a failure must stop the build.

@@ -1,0 +1,15 @@
+# guilhermezeus.com
+
+Source of my personal website, built with Eleventy and WebC. The content (CV, publications,
+coursework) lives in a separate private records repo.
+
+Clone the records repo next to this one as `guilhermezeus-records`, or set `RECORDS_DIR`.
+
+```sh
+npm ci
+npm run check   # check the records only
+npm run build   # check, then build into _site/ and _nginx/redirects.conf
+npm run serve   # build and serve at http://localhost:8080
+```
+
+The build needs network access: it reads errata from publication repos.

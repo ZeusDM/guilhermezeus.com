@@ -1,0 +1,25 @@
+/* Placeholder styles. Visual design is a later step. */
+body { font: 17px/1.5 Georgia, serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; color: #222; }
+a { color: #1a4f8b; }
+.back { font-size: .9rem; }
+.links a { margin-right: .3em; font-size: .9rem; }
+.pubs li { margin-bottom: 1rem; }
+.title { font-weight: bold; }
+h3 { font-size: 1rem; margin-bottom: .2rem; }
+pre { background: #f5f5f5; padding: .8rem; overflow-x: auto; font-size: .85rem; }
+.when { margin-left: .5em; color: #666; font-size: .9rem; }
+summary { cursor: pointer; font-size: .9rem; color: #666; }
+@media print { .back, .links, details.more { display: none; } }
+
+/* Translations: English unless the script picks Portuguese. */
+[data-lang="pt"] { display: none; }
+html[data-show="pt"] [data-lang="pt"] { display: revert; }
+html[data-show="pt"] [data-lang="en"] { display: none; }
+.switcher { text-align: right; }
+.switcher button { font: inherit; font-size: .85rem; border: 0; background: none; color: #666; cursor: pointer; }
+.front { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.front img { max-width: 35vw; height: auto; }
+.primary { font-size: 1.4rem; font-weight: bold; }
+.quiet { font-size: .9rem; }
+.contacts a { margin-right: .8em; }
+@media print { .switcher, .back { display: none; } }

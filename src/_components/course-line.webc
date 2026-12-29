@@ -1,0 +1,1 @@
+<li><span class="when" @text="`${course.term} · ${course.institution_short || course.institution}`"></span> <span @text="course.topic ? `${course.title}: ${course.topic}` : course.title"></span> <link-list :@links="course.links"></link-list></li>
