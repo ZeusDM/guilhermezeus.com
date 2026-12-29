@@ -10,7 +10,7 @@ home: true
   <p class="affil">
     <span data-lang="en" lang="en">PhD student in <a href="https://uwaterloo.ca/combinatorics-and-optimization">Combinatorics &amp; Optimization</a></span>
     <span data-lang="pt" lang="pt">Doutorando em <a href="https://uwaterloo.ca/combinatorics-and-optimization">Combinatória &amp; Otimização</a></span>
-    <a class="uw" href="https://uwaterloo.ca"><img src="/img/uw-logo.png" alt="" width="18" height="18">University of Waterloo</a>
+    <a class="uw" href="https://uwaterloo.ca">University of Waterloo</a>
   </p>
   <p class="bio" data-lang="en" lang="en">I work in algebraic and bijective combinatorics, with a focus on
     <a href="https://www.symmetricfunctions.com/macdonaldEperm.htm">permuted-basement nonsymmetric Macdonald polynomials</a>,

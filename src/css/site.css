@@ -39,7 +39,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 }
 .intro h1 { font-size: 23px; margin-bottom: 6px; }
 .affil { margin: 0 0 10px; font-size: 13.5px; color: #333; }
-.uw { display: flex; align-items: center; gap: 6px; color: var(--ink); font-weight: 600; text-decoration: none; }
+.uw { display: block; width: fit-content; color: var(--ink); font-weight: 600; text-decoration: none; }
 .uw:hover { text-decoration: underline; }
 .bio { font-size: 13.5px; line-height: 1.5; margin: 0 0 16px; }
 .button.primary {
