@@ -36,8 +36,8 @@ home: true
         <a class="button" :href="`mailto:${$data.site.profile.emails[0]}`"><span data-lang="en" lang="en">Email</span><span data-lang="pt" lang="pt">E-mail</span></a>
       </p>
       <p class="quiet">
-        <a href="/coursework/"><span data-lang="en" lang="en">Coursework</span><span data-lang="pt" lang="pt">Disciplinas</span></a>
-        <a href="/olympiads/"><span data-lang="en" lang="en">Olympiads</span><span data-lang="pt" lang="pt">Olimpíadas</span></a>
+        <a class="button" href="/coursework/"><span data-lang="en" lang="en">Coursework</span><span data-lang="pt" lang="pt">Disciplinas</span></a>
+        <a class="button" href="/olympiads/"><span data-lang="en" lang="en">Olympiads</span><span data-lang="pt" lang="pt">Olimpíadas</span></a>
       </p>
     </nav>
   </div>
