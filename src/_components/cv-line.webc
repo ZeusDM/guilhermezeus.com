@@ -1,1 +1,1 @@
-<li><a webc:if="entry.url && !entry.sub.length" class="row" :href="entry.url"><cv-body :@entry="entry"></cv-body></a><div webc:else class="row"><cv-body :@entry="entry"></cv-body></div></li>
+<li><a webc:if="entry.url && !entry.sub.length && !entry.across.length" class="row" :href="entry.url"><cv-body :@entry="entry"></cv-body></a><div webc:else class="row"><cv-body :@entry="entry"></cv-body></div></li>

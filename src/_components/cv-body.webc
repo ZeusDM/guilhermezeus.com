@@ -1,4 +1,5 @@
-<div><a webc:if="entry.url && entry.sub.length" class="title" :href="entry.url" @raw="entry.titleHtml"></a><span webc:else class="title" @raw="entry.titleHtml"></span><span class="detail" webc:for="d of entry.detail" @text="d"></span><link-list :@links="entry.links"></link-list></div><span class="when" @text="entry.date"></span>
+<div><a webc:if="entry.url && (entry.sub.length || entry.across.length)" class="title" :href="entry.url" @raw="entry.titleHtml"></a><span webc:else class="title" @raw="entry.titleHtml"></span><span class="detail" webc:for="d of entry.detail" @text="d"></span><link-list :@links="entry.links"></link-list></div><span class="when" @text="entry.date"></span>
+<ul class="across" webc:if="entry.across.length"><li webc:for="a of entry.across"><a webc:if="a.url" :href="a.url" @text="a.name"></a><span webc:else @text="a.name"></span><span class="sub-when" @text="a.when"></span></li></ul>
 <div class="sub" webc:if="entry.sub.length">
   <div webc:for="group of entry.sub">
     <p class="sub-label" webc:if="group.label" @text="group.label"></p>
