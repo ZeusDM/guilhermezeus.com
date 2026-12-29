@@ -13,7 +13,12 @@ body {
 }
 h1, h2, h3, .button, .back a, .pubs .title, .row .title { font-family: var(--display); }
 button { font-family: inherit; }
-a { color: var(--link); text-underline-offset: 2px; }
+/* Links: ink with a dotted gray underline; blue only on hover */
+a {
+  color: var(--ink); text-decoration: underline dotted #9ca3af;
+  text-decoration-thickness: 1.5px; text-underline-offset: 3px;
+}
+a:hover { color: var(--link); text-decoration-color: currentColor; }
 .card {
   max-width: 760px; margin: 0 auto; padding: 24px 28px; background: var(--card);
   border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
