@@ -2,7 +2,7 @@
 layout: base.webc
 title: Math Olympiad Resources
 ---
-[Guilherme Zeus Dantas e Moura](/)
+<p class="back"><a href="/">&larr; Home</a></p>
 
 # Math Olympiad Resources
 

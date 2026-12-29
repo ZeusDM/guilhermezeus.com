@@ -1,1 +1,1 @@
-<span class="links" webc:if="links && links.length"><a webc:for="l of links" :href="l.url" @text="`[${l.label}]`"></a></span>
+<span class="links" webc:if="links && links.length"><a webc:for="l of links" :href="l.url" @text="l.label"></a></span>

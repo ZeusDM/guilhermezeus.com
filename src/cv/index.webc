@@ -2,7 +2,7 @@
 layout: base.webc
 title: CV
 ---
-<p class="back"><a href="/">Guilherme Zeus Dantas e Moura</a></p>
+<p class="back"><a href="/">&larr; Home</a></p>
 <h1>Curriculum Vitae</h1>
 <p><span @text="$data.me.name"></span><br>
   PhD student, Combinatorics &amp; Optimization, University of Waterloo<br>

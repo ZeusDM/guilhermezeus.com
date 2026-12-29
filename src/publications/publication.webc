@@ -7,15 +7,15 @@
 }
 ---
 <p class="back">
-  <a href="/">Guilherme Zeus Dantas e Moura</a> ·
-  <a href="/publications/">Publications</a>
+  <a href="/">&larr; Home</a>
+  <a href="/publications/">&larr; Publications</a>
 </p>
 <h1 @raw="$data.pub.titleHtml"></h1>
 <p>
   <span @raw="$data.pub.authorsHtml"></span><br>
   <span @text="$data.pub.venue"></span>, <span @text="$data.pub.dateText"></span>
 </p>
-<p><link-list :@links="$data.pub.links"></link-list></p>
+<p class="actions"><link-list :@links="$data.pub.links"></link-list></p>
 
 <section webc:if="$data.pub.abstractHtml">
   <h2>Abstract</h2>

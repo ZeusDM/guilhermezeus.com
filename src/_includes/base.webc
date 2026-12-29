@@ -27,7 +27,7 @@
   </script>
 </head>
 <body>
-  <main>
+  <main :class="$data.home ? 'card home' : 'card'">
     <p class="switcher" webc:if="$data.translated">
       <button type="button" data-pick="en" lang="en">English</button>
       <button type="button" data-pick="pt" lang="pt">Português</button>
