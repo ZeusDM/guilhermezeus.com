@@ -74,13 +74,15 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 /* [label] links: small monospace, unboxed */
 .links { display: inline-flex; flex-wrap: wrap; gap: 0 12px; font: 700 14px var(--mono); }
 
-/* Publications list */
-.pubs li { padding: 0 0 14px; margin: 0 0 14px; border-bottom: 1px solid var(--rule); }
-.pubs li:last-child { border: 0; margin: 0; padding: 0; }
-.pubs .title { font-weight: 700; font-size: 16.5px; }
+/* Publications list: one line each (title, year); details are on each publication's page */
+.pubs li {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 18px;
+  padding: 8px 0; border-bottom: 1px solid var(--rule);
+}
+.pubs li:last-child { border: 0; }
+.pubs .title { font-weight: 600; font-size: 16.5px; text-decoration-thickness: 1px; }
 .pubs .title:hover { background: var(--yellow); color: var(--ink); }
-.pubs .venue { display: block; color: var(--muted); font-style: italic; font-size: 15px; }
-.pubs .links { display: flex; margin-top: 2px; }
+.pubs .year { color: var(--muted); font: 13.5px var(--mono); flex-shrink: 0; }
 
 /* One publication: its links are the main actions, so they get boxes */
 .actions .links { gap: 10px; }

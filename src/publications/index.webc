@@ -5,10 +5,5 @@ title: Publications
 <p class="back"><a href="/">&larr; Home</a></p>
 <h1>Publications</h1>
 <ol class="pubs">
-  <li webc:for="p of $data.site.publications">
-    <a :href="p.url" class="title" @raw="p.titleHtml"></a><br>
-    <span @raw="p.authorsHtml"></span>.
-    <span class="venue" @text="p.venue ? `${p.venue}, ${p.dateText}` : p.dateText"></span>
-    <link-list :@links="p.links"></link-list>
-  </li>
+  <li webc:for="p of $data.site.publications"><a :href="p.url" class="title" @raw="p.titleHtml"></a><span class="year" @text="p.dateText.slice(-4)"></span></li>
 </ol>
