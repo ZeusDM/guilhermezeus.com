@@ -31,13 +31,10 @@ home: true
         <span data-lang="en" lang="en">Publications</span><span data-lang="pt" lang="pt">Publicações</span>
         <span aria-hidden="true">&rarr;</span>
       </a>
-      <p class="second">
+      <p class="doors">
         <a class="button cv" href="/cv/">CV</a>
-        <a class="button" :href="`mailto:${$data.site.profile.emails[0]}`"><span data-lang="en" lang="en">Email</span><span data-lang="pt" lang="pt">E-mail</span></a>
-      </p>
-      <p class="quiet">
-        <a class="button" href="/coursework/"><span data-lang="en" lang="en">Coursework</span><span data-lang="pt" lang="pt">Disciplinas</span></a>
-        <a class="button" href="/olympiads/"><span data-lang="en" lang="en">Olympiads</span><span data-lang="pt" lang="pt">Olimpíadas</span></a>
+        <a class="button coursework" href="/coursework/"><span data-lang="en" lang="en">Coursework</span><span data-lang="pt" lang="pt">Disciplinas</span></a>
+        <a class="button olympiads" href="/olympiads/"><span data-lang="en" lang="en">Olympiads</span><span data-lang="pt" lang="pt">Olimpíadas</span></a>
       </p>
     </nav>
   </div>
