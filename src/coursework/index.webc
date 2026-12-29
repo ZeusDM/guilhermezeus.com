@@ -8,7 +8,7 @@ title: Coursework
   <template webc:for="c of $data.site.coursework.mathematics" webc:nokeep><course-line :@course="c"></course-line></template>
 </ul>
 <details class="more" webc:if="$data.site.coursework.more.length">
-  <summary><span class="closed">Show more</span><span class="open">Show less</span></summary>
+  <summary>more</summary>
   <ul class="lines">
     <template webc:for="c of $data.site.coursework.more" webc:nokeep><course-line :@course="c"></course-line></template>
   </ul>
