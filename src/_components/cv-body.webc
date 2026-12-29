@@ -2,7 +2,6 @@
 <ul class="across" webc:if="entry.across.length"><li webc:for="a of entry.across"><a webc:if="a.url" :href="a.url" @text="a.name"></a><span webc:else @text="a.name"></span><span class="sub-when" @text="a.when"></span></li></ul>
 <div class="sub" webc:if="entry.sub.length">
   <div webc:for="group of entry.sub">
-    <p class="sub-label" webc:if="group.label" @text="group.label"></p>
     <ul><li webc:for="row of group.rows"><span><a webc:if="row.url" :href="row.url" @text="row.name"></a><span webc:else @text="row.name"></span><span class="note" webc:if="row.note" @text="row.note"></span></span><span class="sub-when" @text="row.when"></span></li></ul>
   </div>
 </div>
