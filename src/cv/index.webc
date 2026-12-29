@@ -11,8 +11,7 @@ title: CV
 <template webc:for="s of $data.site.cvSections.before" webc:nokeep><cv-section :@section="s"></cv-section></template>
 
 <section>
-  <h2>Talks and posters</h2>
-  <talk-legend></talk-legend>
+  <talks-heading></talks-heading>
   <div class="cv-talk" webc:for="g of $data.site.cvTalks">
     <h3 @raw="g.titleHtml"></h3>
     <ul class="talks">

@@ -137,12 +137,18 @@ a.row:hover, a.row:focus-visible { background: var(--yellow); }
 .row .detail { display: block; font-size: 14.5px; color: var(--muted); }
 .row ul { font-size: 14.5px; color: #333; padding-left: 14px; border-left: 2px solid var(--gold); margin-top: 5px; }
 .when { color: var(--muted); font-size: 13.5px; line-height: 1.75; font-variant-numeric: tabular-nums; text-align: right; }
-/* Talks: a circle marks a talk, a square a poster. Plain text; only the small
-   resource links are underlined. */
-.mark { display: inline-block; width: 9px; height: 9px; background: var(--blue); }
-.mark.talk { border-radius: 50%; }
+/* Talks: a red "play" triangle marks a talk, a yellow square a poster. Plain
+   text; only the small resource links are underlined. */
+.mark { display: inline-block; width: 9px; height: 9px; }
+.mark.talk { height: 11px; background: #dc2626; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .mark.poster { background: var(--gold); border: 1.5px solid var(--ink); }
-.legend { display: flex; justify-content: flex-end; gap: 16px; margin: -4px 0 0; font-size: 12.5px; color: var(--muted); }
+/* The section heading, with the key to the marks at its right end */
+.talks-heading {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px;
+  border-bottom: 2px solid var(--ink); padding-bottom: 3px; margin: 28px 0 10px; break-after: avoid;
+}
+.talks-heading h2 { border: 0; margin: 0; padding: 0; }
+.legend { display: flex; gap: 16px; margin: 0; font-size: 12.5px; color: var(--muted); }
 .legend .mark { margin-right: 6px; }
 .cv-talk h3 { font-size: 15.5px; line-height: 1.35; margin: 16px 0 4px; }
 .talks .row { padding-top: 3px; padding-bottom: 3px; font-size: 15px; }

@@ -6,7 +6,7 @@ Components (WebC). HTML comments here would be copied into every page, so notes 
 - `cv-line`: one CV line. Prop `entry` (not `line`/`item`): built by `line()` in `lib/views.js`.
   `cv-body` is its content.
 - `talk-line`: one time a talk or poster was given. Prop `talk`: a talk from `lib/views.js`.
-- `talk-legend`: the circle (talk) and square (poster) key shown above talk lists.
+- `talks-heading`: the "Talks and posters" heading with the triangle (talk) and square (poster) key.
 - `course-line`: one course on `/coursework/`. Prop `course`.
 
 Pass objects with `:@prop="..."` (dynamic prop), not `:prop` (that renders an HTML attribute).
