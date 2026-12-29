@@ -137,8 +137,22 @@ a.row:hover, a.row:focus-visible { background: var(--yellow); }
 .row .detail { display: block; font-size: 14.5px; color: var(--muted); }
 .row ul { font-size: 14.5px; color: #333; padding-left: 14px; border-left: 2px solid var(--gold); margin-top: 5px; }
 .when { color: var(--muted); font-size: 13.5px; line-height: 1.75; font-variant-numeric: tabular-nums; text-align: right; }
-.cv-talk h3 { line-height: 1.35; margin-top: 16px; }
-.cv-talk .row { padding-top: 5px; padding-bottom: 5px; font-size: 15px; }
+/* Talks: a circle marks a talk, a square a poster. Plain text; only the small
+   resource links are underlined. */
+.mark { display: inline-block; width: 9px; height: 9px; background: var(--blue); }
+.mark.talk { border-radius: 50%; }
+.mark.poster { background: var(--gold); border: 1.5px solid var(--ink); }
+.legend { display: flex; justify-content: flex-end; gap: 16px; margin: -4px 0 0; font-size: 12.5px; color: var(--muted); }
+.legend .mark { margin-right: 6px; }
+.cv-talk h3 { font-size: 15.5px; line-height: 1.35; margin: 16px 0 4px; }
+.talks .row { padding-top: 3px; padding-bottom: 3px; font-size: 15px; }
+.talks .row > div { position: relative; padding-left: 20px; }
+.talks .row .mark { position: absolute; left: 1px; top: .5em; }
+.talks .where { color: inherit; text-decoration: none; }
+.talks .where:hover { text-decoration: underline; }
+.talks .links { margin-left: 8px; gap: 0 10px; font-size: 12.5px; font-weight: 400; }
+.talks .links a { color: var(--muted); text-decoration-color: #cbd5e1; }
+.talks .links a:hover { color: var(--link); text-decoration-color: currentColor; }
 /* Olympiad topics (Markdown) */
 .topics h2 {
   font-size: 17px; text-transform: none; letter-spacing: 0; line-height: 1.35;
@@ -167,6 +181,7 @@ html[data-show="en"] .switcher [data-pick="en"],
 html[data-show="pt"] .switcher [data-pick="pt"] { color: var(--ink); font-weight: 700; text-decoration: underline; }
 
 @media print {
+  .mark { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   body { background: none; padding: 0; font-size: 11pt; }
   .card { border: 0; box-shadow: none; max-width: none; padding: 0; }
   .switcher, .back, details.more { display: none; }

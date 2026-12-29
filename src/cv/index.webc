@@ -12,9 +12,10 @@ title: CV
 
 <section>
   <h2>Talks and posters</h2>
+  <talk-legend></talk-legend>
   <div class="cv-talk" webc:for="g of $data.site.cvTalks">
     <h3 @raw="g.titleHtml"></h3>
-    <ul class="lines">
+    <ul class="talks">
       <template webc:for="t of g.items" webc:nokeep><talk-line :@talk="t"></talk-line></template>
     </ul>
   </div>
