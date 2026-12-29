@@ -6,7 +6,7 @@ home: true
 <img class="photo" src="/img/me.jpg" alt="Guilherme Zeus Dantas e Moura">
 
 <div class="intro">
-  <h1>Guilherme Zeus Dantas e Moura</h1>
+  <h1>Guilherme Zeus<br>Dantas e Moura</h1>
   <p class="affil">
     <span data-lang="en" lang="en">PhD student in <a href="https://uwaterloo.ca/combinatorics-and-optimization">Combinatorics &amp; Optimization</a></span>
     <span data-lang="pt" lang="pt">Doutorando em <a href="https://uwaterloo.ca/combinatorics-and-optimization">Combinatória &amp; Otimização</a></span>
