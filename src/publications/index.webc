@@ -5,7 +5,7 @@ title: Publications
 <p class="back"><a href="/">&larr; Home</a></p>
 <h1>Publications</h1>
 <template webc:for="area of $data.site.publicationAreas" webc:nokeep>
-  <section class="pub-area">
+  <section :class="'pub-area ' + area.id">
     <h2 :id="area.id" @text="area.label"></h2>
     <ol class="pubs">
       <template webc:for="p of area.items" webc:nokeep><pub-entry :@pub="p"></pub-entry></template>

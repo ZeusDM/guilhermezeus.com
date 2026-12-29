@@ -118,6 +118,18 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .pubs .authors { font-size: 15px; color: #333; }
 .pubs .venue { display: block; font-size: 14px; color: var(--muted); }
 
+/* Publication areas: each has its own colour, on the heading and on entry hover */
+.pub-area { --area: var(--yellow); }
+.pub-area.algebraic-combinatorics { --area: #93c5fd; }
+.pub-area.other-research-math { --area: #86efac; }
+.pub-area.outreach-math { --area: #fda4af; }
+.pub-area.linguistics { --area: var(--yellow); }
+.pub-area h2 {
+  background: var(--area); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+  padding: 4px 10px; margin: 28px 0 8px; font-size: 15px;
+}
+.pub-area .pubs li:hover, .pub-area .pubs li:focus-within { background: var(--area); }
+
 /* One publication: its links are the main actions, so they get boxes */
 .actions .links { gap: 10px; }
 .actions .links a {
