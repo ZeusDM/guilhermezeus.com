@@ -19,13 +19,13 @@
 
 <section webc:if="$data.pub.abstractHtml">
   <h2>Abstract</h2>
-  <div @raw="$data.pub.abstractHtml"></div>
+  <div class="prose" @raw="$data.pub.abstractHtml"></div>
 </section>
 
 <section webc:if="$data.pub.errata">
   <h2>Errata</h2>
   <p><a :href="$data.pub.errata.source">Source in the repository</a></p>
-  <div @raw="$data.pub.errata.html"></div>
+  <div class="prose" @raw="$data.pub.errata.html"></div>
 </section>
 
 <section webc:if="$data.pub.talks.length">
