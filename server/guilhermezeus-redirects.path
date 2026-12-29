@@ -1,0 +1,8 @@
+[Unit]
+Description=Watch guilhermezeus.com redirects
+
+[Path]
+PathChanged=/var/www/guilhermezeus/.redirects.conf
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,46 @@
+name: Deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency: deploy
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: site
+      - uses: actions/checkout@v7
+        with:
+          repository: ZeusDM/guilhermezeus-records
+          ssh-key: ${{ secrets.RECORDS_DEPLOY_KEY }}
+          path: guilhermezeus-records
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Set up SSH
+        env:
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          (umask 077; printf '%s\n' "$KEY" > ~/.ssh/id_ed25519)
+          echo '${{ vars.DEPLOY_KNOWN_HOSTS }}' > ~/.ssh/known_hosts
+      - run: npm ci
+        working-directory: site
+      - name: Build and deploy
+        working-directory: site
+        env:
+          DEPLOY_USER: zeus
+          DEPLOY_ROOT: /
+          RECORDS_DIR: ${{ github.workspace }}/guilhermezeus-records
+        run: |
+          npm run deploy > /dev/null 2>&1 || {
+            echo "Deploy failed. The log is hidden here; run Deploy in the records repo to see it."
+            exit 1
+          }

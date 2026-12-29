@@ -13,4 +13,7 @@ npm run serve   # build and serve at http://localhost:8080
 npm run deploy  # clean build, then replace the live site over SSH
 ```
 
+GitHub Actions runs `npm run deploy` on every push here or in the records repo, and daily.
+Server setup is in `server/`.
+
 The build needs network access: it reads errata from publication repos.

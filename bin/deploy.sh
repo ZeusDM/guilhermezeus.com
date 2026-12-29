@@ -1,24 +1,19 @@
 #!/bin/sh
 # Build the site from scratch and copy it to the server.
 # The web root is replaced exactly: files not in the build are deleted.
-# If the generated redirects changed, nginx is reloaded (asks for the sudo password).
+# The redirects go along as .redirects.conf; the server applies them (see server/).
+# GitHub Actions runs this same script, with a key limited to the web root.
 set -eu
 
 HOST=${DEPLOY_HOST:-guilhermezeus.com}
-ROOT=/var/www/guilhermezeus
-REDIRECTS=/etc/nginx/snippets/guilhermezeus-redirects.conf
+# With the limited key, paths are relative to the web root, so CI sets this to /.
+ROOT=${DEPLOY_ROOT:-/var/www/guilhermezeus/}
 
 cd "$(dirname "$0")/.."
 rm -rf _site _nginx
 npm run build
+cp _nginx/redirects.conf _site/.redirects.conf
 
-rsync -rlptz --delete _site/ "$HOST:$ROOT/"
-
-if ssh "$HOST" "cat $REDIRECTS" | cmp -s - _nginx/redirects.conf; then
-  echo "Redirects unchanged."
-else
-  scp -q _nginx/redirects.conf "$HOST:$REDIRECTS"
-  ssh -t "$HOST" "sudo nginx -t && sudo systemctl reload nginx"
-fi
+rsync -rlptz --delete _site/ "${DEPLOY_USER:+$DEPLOY_USER@}$HOST:$ROOT"
 
 echo "Deployed to https://$HOST/"

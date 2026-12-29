@@ -1,0 +1,6 @@
+[Unit]
+Description=Apply guilhermezeus.com redirects
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/guilhermezeus-apply-redirects
