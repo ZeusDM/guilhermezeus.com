@@ -1,0 +1,1 @@
+<div><span class="title" @raw="entry.titleHtml"></span><span class="detail" webc:for="d of entry.detail" @text="d"></span><link-list :@links="entry.links"></link-list><ul webc:if="entry.sub.length"><li webc:for="s of entry.sub" @text="s"></li></ul></div><span class="when" @text="entry.date"></span>

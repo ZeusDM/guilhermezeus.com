@@ -1,0 +1,1 @@
+<li><a :href="pub.url"><span class="title" @raw="pub.titleHtml"></span><span class="authors" @raw="pub.citation.authors"></span><span class="venue" @raw="pub.citation.venue"></span></a></li>

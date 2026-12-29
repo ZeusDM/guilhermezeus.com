@@ -8,4 +8,6 @@ Do not use `webc:root="override"` in a component that receives props: in WebC 0.
 props passed to nested components.
 - `cv-section`: a CV heading with its lines. Prop `section`.
 - `cv-line`: one CV line. Prop `entry` (not `line`/`item`): built by `line()` in `lib/views.js`.
+  `cv-body` is its content.
+- `pub-entry`: one publication, on the publications page and the CV. Prop `pub`.
 - `course-line`: one course on `/coursework/`. Prop `course`.

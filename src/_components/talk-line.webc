@@ -1,1 +1,1 @@
-<li><a webc:if="talk.whereLink" :href="talk.whereLink" @text="talk.where"></a><span webc:else @text="talk.where"></span><span webc:if="talk.isPoster"> (poster)</span>, <span @text="talk.dateText"></span> <link-list :@links="talk.links"></link-list></li>
+<li><div class="row"><div><a webc:if="talk.whereLink" :href="talk.whereLink" @text="talk.where"></a><span webc:else @text="talk.where"></span><span webc:if="talk.isPoster"> (poster)</span> <link-list :@links="talk.links"></link-list></div><span class="when" @text="talk.dateText"></span></div></li>

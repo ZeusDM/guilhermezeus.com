@@ -1,8 +1,10 @@
 <section>
   <h2 @text="section.heading"></h2>
-  <ul class="lines"><template webc:for="l of section.lines" webc:nokeep><cv-line :@entry="l"></cv-line></template></ul>
-  <details class="more" webc:if="section.more.length">
+  <ul class="lines" webc:if="section.lines.length"><template webc:for="l of section.lines" webc:nokeep><cv-line :@entry="l"></cv-line></template></ul>
+  <ul class="pubs" webc:if="section.pubs"><template webc:for="p of section.pubs" webc:nokeep><pub-entry :@pub="p"></pub-entry></template></ul>
+  <details class="more" webc:if="section.more.length || (section.morePubs && section.morePubs.length)">
     <summary><span class="closed">Show more</span><span class="open">Show less</span></summary>
-    <ul class="lines"><template webc:for="l of section.more" webc:nokeep><cv-line :@entry="l"></cv-line></template></ul>
+    <ul class="lines" webc:if="section.more.length"><template webc:for="l of section.more" webc:nokeep><cv-line :@entry="l"></cv-line></template></ul>
+    <ul class="pubs" webc:if="section.morePubs"><template webc:for="p of section.morePubs" webc:nokeep><pub-entry :@pub="p"></pub-entry></template></ul>
   </details>
 </section>

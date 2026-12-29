@@ -30,7 +30,7 @@
 
 <section webc:if="$data.pub.talks.length">
   <h2>Talks and posters</h2>
-  <ul class="talks">
+  <ul class="lines">
     <template webc:for="t of $data.pub.talks" webc:nokeep><talk-line :@talk="t"></talk-line></template>
   </ul>
 </section>

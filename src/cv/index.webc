@@ -14,7 +14,7 @@ title: CV
   <h2>Talks and posters</h2>
   <div class="cv-talk" webc:for="g of $data.site.cvTalks">
     <h3 @raw="g.titleHtml"></h3>
-    <ul>
+    <ul class="lines">
       <template webc:for="t of g.items" webc:nokeep><talk-line :@talk="t"></talk-line></template>
     </ul>
   </div>
