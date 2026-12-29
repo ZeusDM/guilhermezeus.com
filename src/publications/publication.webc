@@ -12,7 +12,7 @@
 </p>
 <h1 @raw="$data.pub.titleHtml"></h1>
 <p>
-  <span @raw="$data.pub.authorsHtml"></span><br>
+  <span @raw="$data.pub.citation.authors"></span><br>
   <span @text="$data.pub.venue"></span>, <span @text="$data.pub.dateText"></span>
 </p>
 <p class="actions"><link-list :@links="$data.pub.links"></link-list></p>

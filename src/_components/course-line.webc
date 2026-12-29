@@ -1,1 +1,1 @@
-<li><span class="when" @text="`${course.term} · ${course.institution_short || course.institution}`"></span><div><span @text="course.topic ? `${course.title}: ${course.topic}` : course.title"></span> <link-list :@links="course.links"></link-list></div></li>
+<li><div class="row"><div><span class="title" @text="course.title"></span><span class="detail" webc:if="course.topic" @text="course.topic"></span><link-list :@links="course.links"></link-list></div><span class="when" @text="`${course.term} · ${course.institution_short || course.institution}`"></span></div></li>

@@ -4,12 +4,12 @@ title: Coursework
 ---
 <p class="back"><a href="/">&larr; Home</a></p>
 <h1>Coursework</h1>
-<ul class="lines courses">
+<ul class="lines">
   <template webc:for="c of $data.site.coursework.mathematics" webc:nokeep><course-line :@course="c"></course-line></template>
 </ul>
 <details class="more" webc:if="$data.site.coursework.more.length">
   <summary><span class="closed">Show more</span><span class="open">Show less</span></summary>
-  <ul class="lines courses">
+  <ul class="lines">
     <template webc:for="c of $data.site.coursework.more" webc:nokeep><course-line :@course="c"></course-line></template>
   </ul>
 </details>

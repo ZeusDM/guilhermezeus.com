@@ -95,8 +95,6 @@ pre {
   background: var(--paper); border: 1.5px solid var(--ink); padding: 10px 12px;
   font: 13px/1.45 var(--mono); overflow-x: auto; white-space: pre-wrap;
 }
-.plain li { margin-bottom: 6px; }
-
 /* CV: what on the left (title bold, detail quieter), when on the right.
    A row with one destination is a link as a whole. */
 .lines > li { border-bottom: 1px solid var(--rule); }
@@ -107,13 +105,18 @@ pre {
 }
 a.row:hover, a.row:focus-visible { background: var(--yellow); }
 .row .title { display: block; font-weight: 700; line-height: 1.35; }
+.row .title ~ .links { display: flex; }
 .row .detail { display: block; font-size: 14.5px; color: var(--muted); }
 .row ul { font-size: 14.5px; color: #333; padding-left: 14px; border-left: 2px solid var(--gold); margin-top: 5px; }
 .when { color: var(--muted); font: 13.5px/1.75 var(--mono); text-align: right; }
-.courses > li { display: grid; grid-template-columns: 9.5em 1fr; column-gap: 18px; padding: 5px 0; }
-.courses .when { text-align: left; }
 .cv-talk h3 { line-height: 1.35; margin-top: 16px; }
 .cv-talk .row { padding-top: 5px; padding-bottom: 5px; font-size: 15px; }
+/* Olympiad topics (Markdown) */
+.topics h2 {
+  font-size: 17px; text-transform: none; letter-spacing: 0; line-height: 1.35;
+  border: 0; border-top: 1px solid var(--rule); margin: 0; padding: 12px 0 2px;
+}
+.topics p { margin: 0 0 12px; font-size: 15px; color: var(--muted); }
 .contacts { display: flex; flex-wrap: wrap; gap: 0 14px; }
 details.more { margin-top: 6px; }
 summary { cursor: pointer; font-size: 14.5px; color: var(--muted); }
@@ -122,7 +125,7 @@ details.more[open] > summary .closed, details.more:not([open]) > summary .open {
 .prose { font-size: 16.5px; line-height: 1.65; max-width: 40em; }
 .prose p { margin: 0 0 .9em; }
 @media (max-width: 600px) {
-  .row, .courses > li { grid-template-columns: 1fr; }
+  .row { grid-template-columns: 1fr; }
   .when { text-align: left; grid-row: 1; font-size: 13.5px; line-height: 1.5; }
 }
 
