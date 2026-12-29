@@ -15,6 +15,8 @@ This repo is public: never commit private material to it.
   set to `en` and `pt`. Untranslated pages have neither.
 - Errata are fetched from the publication's GitHub repo at build time (`lib/errata.js`), so
   `npm run build` needs network access.
+- Fonts are self-hosted from `@fontsource` packages (`src/css/fonts.css`): Space Grotesk for headings,
+  titles and buttons, Inter for text, system monospace for BibTeX. No font CDNs.
 - Visual style (`src/css/site.css`): sharp corners, 2px black borders, hard offset shadows, warm paper.
   Boxes and buttons only for actions; lists stay plain text, with no pills or status badges.
 - After any change, run `npm run build`. It runs the records check first; a failure must stop the build.

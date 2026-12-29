@@ -6,6 +6,7 @@
   <link rel="icon" href="/favicon.ico">
   <title @text="$data.title ? `${$data.title} · Guilherme Zeus Dantas e Moura` : 'Guilherme Zeus Dantas e Moura'"></title>
   <link rel="stylesheet" href="/css/katex.min.css" webc:keep>
+  <link rel="stylesheet" href="/css/fonts.css" webc:keep>
   <link rel="stylesheet" href="/css/site.css" webc:keep>
   <script webc:if="$data.translated" webc:keep>
     // Order: ?lang (this load only), the saved choice, the browser's language, English.

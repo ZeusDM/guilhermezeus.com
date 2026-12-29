@@ -10,6 +10,13 @@ export default function (eleventyConfig) {
     "node_modules/katex/dist/katex.min.css": "css/katex.min.css",
     "node_modules/katex/dist/fonts": "css/fonts",
     "src/css/site.css": "css/site.css",
+    "src/css/fonts.css": "css/fonts.css",
+    // Only the weights and character sets that src/css/fonts.css declares.
+    "node_modules/@fontsource/inter/files/inter-{latin,latin-ext}-{400,600,700}-normal.woff2": "fonts",
+    "node_modules/@fontsource/inter/files/inter-{latin,latin-ext}-400-italic.woff2": "fonts",
+    "node_modules/@fontsource/space-grotesk/files/space-grotesk-{latin,latin-ext}-{600,700}-normal.woff2": "fonts",
+    "node_modules/@fontsource/inter/LICENSE": "fonts/LICENSE-inter.txt",
+    "node_modules/@fontsource/space-grotesk/LICENSE": "fonts/LICENSE-space-grotesk.txt",
     // Files with permanent addresses (PDFs, photo), copied as they are.
     static: "/",
   });
