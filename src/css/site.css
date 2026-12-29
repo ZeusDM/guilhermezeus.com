@@ -79,7 +79,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .pubs li:last-child { border: 0; }
 .pubs a { display: block; margin: 0 -10px; padding: 12px 10px; color: inherit; text-decoration: none; }
 .pubs a:hover, .pubs a:focus-visible { background: var(--yellow); }
-.pubs span { display: block; }
+.pubs a > span { display: block; } /* direct children only: KaTeX builds math out of spans */
 .pubs .title { font-weight: 700; font-size: 17px; line-height: 1.35; margin-bottom: 3px; }
 .pubs .authors { font-size: 15px; color: #333; }
 .pubs .venue { font-size: 14px; color: var(--muted); }
