@@ -74,11 +74,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 /* [label] links: small monospace, unboxed */
 .links { display: inline-flex; flex-wrap: wrap; gap: 0 12px; font: 700 14px var(--mono); }
 
-/* Publications list: each entry written as in a paper's references (amsplain wording) */
-.pubs li { padding: 0 0 12px; margin: 0 0 12px; border-bottom: 1px solid var(--rule); }
-.pubs li:last-child { border: 0; margin: 0; padding: 0; }
-.cite-title { text-decoration-thickness: 1px; }
-.cite-title:hover { background: var(--yellow); color: var(--ink); }
+/* Publications list: each entry written as in a paper's references (amsplain wording).
+   The whole entry is the link. */
+.pubs li { border-bottom: 1px solid var(--rule); }
+.pubs li:last-child { border: 0; }
+.pubs a { display: block; margin: 0 -10px; padding: 10px; color: inherit; text-decoration: none; }
+.pubs a:hover, .pubs a:focus-visible { background: var(--yellow); }
 
 /* One publication: its links are the main actions, so they get boxes */
 .actions .links { gap: 10px; }
