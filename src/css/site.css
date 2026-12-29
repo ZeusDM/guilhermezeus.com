@@ -47,11 +47,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .intro h1 { position: relative; }
 .help button {
   /* A small superscript mark; top is relative to the heading's baseline. */
-  position: relative; top: -.85em; vertical-align: baseline; margin-left: -2px;
-  width: 15px; height: 15px; padding: 0; cursor: help;
-  border: 1.5px solid var(--ink); background: var(--yellow); color: var(--ink);
-  font-family: inherit; font-size: 10px; font-weight: 800; line-height: 1;
+  position: relative; top: -.85em; vertical-align: baseline; margin-left: -3px;
+  padding: 0; border: 0; background: none; color: var(--muted); cursor: help;
+  font-family: inherit; font-size: 13px; font-weight: 800; line-height: 1;
 }
+.help button:hover, .help.open button { color: var(--link); }
 /* Larger tap area than the mark itself */
 .help button::after { content: ""; position: absolute; inset: -8px; }
 .tip {
