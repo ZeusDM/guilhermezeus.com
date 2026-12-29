@@ -5,7 +5,8 @@
   "scripts": {
     "check": "node bin/check.js",
     "build": "npm run check && eleventy",
-    "serve": "eleventy --serve"
+    "serve": "eleventy --serve",
+    "deploy": "sh bin/deploy.sh"
   },
   "type": "module",
   "dependencies": {

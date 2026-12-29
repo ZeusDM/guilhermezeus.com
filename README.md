@@ -10,6 +10,7 @@ npm ci
 npm run check   # check the records only
 npm run build   # check, then build into _site/ and _nginx/redirects.conf
 npm run serve   # build and serve at http://localhost:8080
+npm run deploy  # clean build, then replace the live site over SSH
 ```
 
 The build needs network access: it reads errata from publication repos.
