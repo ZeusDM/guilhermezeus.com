@@ -2,16 +2,22 @@
 layout: base.webc
 title: CV
 ---
-<p class="back"><a href="/">&larr; Home</a></p>
-<h1>Curriculum Vitae</h1>
-<p><span @text="$data.site.profile.name"></span><br>
-  PhD student, Combinatorics &amp; Optimization, University of Waterloo<br>
-  <span class="contacts"><a webc:for="l of $data.site.profile.contacts" :href="l.url" @text="l.label"></a></span></p>
+<nav class="back" aria-label="CV navigation">
+  <a href="/">&larr; Home</a>
+  <button type="button" class="print-btn" onclick="window.print()">Print / PDF</button>
+  <span class="cv-jump"><a webc:for="j of $data.site.cvJumpLinks" :href="`#${j.id}`" @text="j.label"></a></span>
+</nav>
+<header class="cv-header">
+  <p class="cv-kicker">Curriculum Vitae</p>
+  <h1 @text="$data.site.profile.name"></h1>
+  <p class="cv-affil">PhD student, Combinatorics &amp; Optimization, University of Waterloo</p>
+  <p class="contacts"><span webc:for="l of $data.site.profile.contacts" :class="l.printOnly ? 'contact print-only' : 'contact'"><a :href="l.url" @text="l.label"></a></span></p>
+</header>
 
 <div class="cv">
   <template webc:for="s of $data.site.cvSections.before" webc:nokeep><cv-section :@section="s"></cv-section></template>
 
-  <section>
+  <section id="talks">
     <talks-heading></talks-heading>
     <div class="cv-talk" webc:for="g of $data.site.cvTalks">
       <h3 @raw="g.titleHtml"></h3>
@@ -23,7 +29,7 @@ title: CV
 
   <template webc:for="s of $data.site.cvSections.after" webc:nokeep><cv-section :@section="s"></cv-section></template>
 
-  <section>
+  <section id="languages">
     <h2>Languages</h2>
     <p @text="$data.site.profile.languages"></p>
   </section>

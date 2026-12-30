@@ -98,11 +98,35 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 
 /* Inner pages */
 .back {
-  display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 18px; padding-bottom: 12px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 18px; padding-bottom: 12px;
   border-bottom: 2px solid var(--ink); font-size: 14px;
 }
 .back a { padding: 3px 10px; }
 .back a:hover { background: var(--yellow); }
+.back .print-btn {
+  font-family: var(--display); font-size: inherit; line-height: inherit;
+  border: 2px solid var(--ink); background: var(--card); color: var(--ink);
+  font-weight: 700; padding: 3px 10px; box-shadow: 2px 2px 0 var(--ink);
+  margin-left: auto; cursor: pointer;
+}
+.back .print-btn:hover { background: var(--yellow); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+.back .cv-jump {
+  flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 4px 12px;
+  padding-top: 2px; font-size: 13.5px;
+}
+.back .cv-jump a {
+  border: 0; box-shadow: none; background: none; padding: 0;
+  font-family: var(--text); font-weight: 600; color: var(--muted);
+  text-decoration: underline dotted #9ca3af;
+}
+.back .cv-jump a:hover { color: var(--link); background: none; transform: none; box-shadow: none; text-decoration-color: currentColor; }
+.cv-header { margin: 0 0 4px; }
+.cv-kicker {
+  font-family: var(--display); font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 2px;
+}
+.cv-header h1 { margin: 0 0 4px; }
+.cv-affil { margin: 0 0 4px; }
 
 /* Small links, unboxed */
 .links { display: inline-flex; flex-wrap: wrap; gap: 0 12px; font-weight: 600; font-size: 14px; }
@@ -117,6 +141,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .pubs .title { display: block; font-weight: 700; font-size: 17px; line-height: 1.35; margin-bottom: 3px; }
 .pubs .authors { font-size: 15px; color: #333; }
 .pubs .venue { display: block; font-size: 14px; color: var(--muted); }
+.cv .pubs li { display: grid; grid-template-columns: 1fr auto; column-gap: 18px; padding: 8px 10px; }
+.cv .pubs .title { font-size: 16px; }
+.cv .pubs .authors { display: block; font-size: 14.5px; color: #333; }
 
 /* Publication areas: each has its own colour, on the heading and on entry hover */
 .pub-area { --area: var(--yellow); }
@@ -147,7 +174,7 @@ pre {
 .lines > li:last-child { border-bottom: 0; }
 .row {
   display: grid; grid-template-columns: 1fr auto; column-gap: 18px;
-  margin: 0 -10px; padding: 10px; color: inherit; text-decoration: none;
+  margin: 0 -10px; padding: 7px 10px; color: inherit; text-decoration: none;
 }
 a.row:hover, a.row:focus-visible { background: var(--yellow); }
 .row .title { display: block; font-weight: 700; line-height: 1.35; }
@@ -206,7 +233,16 @@ a.title:hover { text-decoration: underline; }
   border: 0; border-top: 1px solid var(--rule); margin: 0; padding: 12px 0 2px;
 }
 .topics p { margin: 0 0 12px; font-size: 15px; color: var(--muted); }
-.contacts { display: flex; flex-wrap: wrap; gap: 0 14px; }
+.contacts { display: flex; flex-wrap: wrap; gap: 2px 0; margin: 0; font-size: 14.5px; }
+.contact.print-only { display: none; }
+@media screen {
+  .contact:not(.print-only) ~ .contact:not(.print-only)::before { content: "·"; margin: 0 7px; color: var(--muted); }
+}
+.compact-section .row { padding: 5px 10px; }
+.compact-section .row .title { display: inline; font-size: 14.5px; font-weight: 600; line-height: 1.4; }
+.compact-section .row .detail { display: inline; font-size: 14px; }
+.compact-section .row .detail::before { content: " · "; color: var(--muted); }
+.compact-section .when { font-size: 13.5px; line-height: 1.4; }
 details.more { margin-top: 6px; }
 /* "more" on the right, with a small triangle that turns down when open */
 summary {
@@ -220,7 +256,7 @@ summary:hover { color: var(--link); }
 .prose { font-size: 16.5px; line-height: 1.65; max-width: 40em; }
 .prose p { margin: 0 0 .9em; }
 @media (max-width: 600px) {
-  .row { grid-template-columns: 1fr; }
+  .row, .cv .pubs li { grid-template-columns: 1fr; }
   .when { text-align: left; grid-row: 1; font-size: 13.5px; line-height: 1.5; }
 }
 
@@ -238,6 +274,8 @@ html[data-show="pt"] .switcher [data-pick="pt"] { color: var(--ink); font-weight
   body { background: none; padding: 0; font-size: 11pt; }
   .card { border: 0; box-shadow: none; max-width: none; padding: 0; }
   .switcher, .back, details.more { display: none; }
+  .contact.print-only { display: inline; }
+  .contact ~ .contact::before { content: "·"; margin: 0 7px; color: var(--muted); }
   a { color: inherit; text-decoration: none; }
   .links a { text-decoration: underline; }
   h2 { break-after: avoid; }
