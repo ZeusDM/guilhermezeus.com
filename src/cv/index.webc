@@ -2,10 +2,9 @@
 layout: base.webc
 title: CV
 ---
-<nav class="back" aria-label="CV navigation">
-  <a href="/">&larr; Home</a>
-  <button type="button" class="print-btn" onclick="window.print()">Print / PDF</button>
-  <span class="cv-jump"><a webc:for="j of $data.site.cvJumpLinks" :href="`#${j.id}`" @text="j.label"></a></span>
+<p class="back"><a href="/">&larr; Home</a></p>
+<nav class="cv-toc" aria-label="CV sections">
+  <a webc:for="j of $data.site.cvJumpLinks" :href="`#${j.id}`" @text="j.label"></a>
 </nav>
 <header class="cv-header">
   <p class="cv-kicker">Curriculum Vitae</p>
