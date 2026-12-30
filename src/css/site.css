@@ -84,12 +84,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   background: var(--blue); color: #fff; box-shadow: 3px 3px 0 var(--ink);
 }
 .button.primary > [data-lang] + [aria-hidden] { margin-left: auto; }
-/* The other pages: one row of equal boxes under Publications, each with its own color */
-.doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 0; }
-.doors .button { padding: 9px 4px; font-size: 15px; text-align: center; }
+/* The other pages: a 2x2 grid of equal boxes under Publications, each with its own color */
+.doors { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0 0; }
+.doors .button { padding: 9px 8px; font-size: 15px; text-align: center; }
 .button.cv { background: var(--yellow); }
 .button.coursework { background: #86efac; }
 .button.olympiads { background: #fda4af; }
+.button.comps { background: #c4b5fd; }
 @media (max-width: 600px) {
   .home { grid-template-columns: 1fr; gap: 18px; }
   .photo { width: 220px; justify-self: center; }
@@ -182,7 +183,7 @@ a.row:hover, a.row:focus-visible { background: var(--yellow); }
 .row .detail.inline { display: inline; }
 .row .detail.inline ~ .links { display: inline-flex; gap: 0 10px; margin-left: 10px; font-size: 13.5px; }
 /* Sub-lists (courses, olympiad roles): name on the left, when on the right */
-.row .sub { grid-column: 1 / -1; margin-top: 6px; padding-left: 14px; border-left: 2px solid var(--gold); font-size: 14.5px; }
+.row .sub { grid-column: 1 / -1; margin-top: 6px; padding-left: 14px; font-size: 14.5px; }
 .sub li { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 18px; padding: 2px 0; }
 .sub a { color: inherit; text-decoration: none; }
 .sub a:hover { text-decoration: underline; }

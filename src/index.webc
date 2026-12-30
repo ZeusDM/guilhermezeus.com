@@ -35,6 +35,7 @@ home: true
         <a class="button cv" href="/cv/">CV</a>
         <a class="button coursework" href="/coursework/"><span data-lang="en" lang="en">Coursework</span><span data-lang="pt" lang="pt">Disciplinas</span></a>
         <a class="button olympiads" href="/olympiads/"><span data-lang="en" lang="en">Olympiads</span><span data-lang="pt" lang="pt">Olimpíadas</span></a>
+        <a class="button comps" href="https://comps.guilhermezeus.com/"><span data-lang="en" lang="en">Comprehensives</span><span data-lang="pt" lang="pt">Qualificação</span></a>
       </p>
     </nav>
   </div>
