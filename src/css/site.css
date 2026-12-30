@@ -124,8 +124,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .pub-area.other-research-math { --area: #86efac; }
 .pub-area.outreach-math { --area: #fda4af; }
 .pub-area.linguistics { --area: var(--yellow); }
-.pub-area h2 {
-  background: var(--area); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+.pub-area h2, .cv h2, .cv .talks-heading {
+  background: var(--area, var(--yellow)); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
   padding: 4px 10px; margin: 28px 0 8px; font-size: 15px;
 }
 .pub-area .pubs li:hover, .pub-area .pubs li:focus-within { background: var(--area); }
@@ -186,6 +186,9 @@ a.title:hover { text-decoration: underline; }
   border-bottom: 2px solid var(--ink); padding-bottom: 3px; margin: 28px 0 10px; break-after: avoid;
 }
 .talks-heading h2 { border: 0; margin: 0; padding: 0; }
+.cv .talks-heading { align-items: center; }
+.cv .talks-heading h2 { background: none; border: 0; box-shadow: none; margin: 0; padding: 0; }
+.cv .talks-heading .legend { color: var(--ink); }
 .legend { display: flex; gap: 16px; margin: 0; font-size: 12.5px; color: var(--muted); }
 .legend .mark { margin-right: 6px; }
 .cv-talk h3 { font-size: 15.5px; line-height: 1.35; margin: 16px 0 4px; }
