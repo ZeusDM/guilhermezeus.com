@@ -15,6 +15,7 @@
 <p>
   <span @raw="$data.pub.citation.authors"></span><br>
   <span @raw="$data.pub.venue"></span>, <span @raw="$data.pub.dateText"></span>
+  <template webc:if="$data.pub.notes" webc:nokeep><br><span @raw="$data.pub.notes"></span></template>
 </p>
 <p class="actions"><link-list :@links="$data.pub.links"></link-list></p>
 

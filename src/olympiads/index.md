@@ -10,14 +10,14 @@ translated: true
 
 # Math Olympiad Resources
 
-I used to be a math olympiad contestant in high school and college. I was part of the Brazilian IMO team in 2019 and 2020. Many of the resources on this page are in Brazilian Portuguese.
+I used to be a math olympiad contestant in high school and college. I was part of the Brazilian IMO team in 2019 and 2020. The resources on this page are in Brazilian Portuguese.
 
 </div>
 <div data-lang="pt" lang="pt-BR">
 
 # Material para olimpíadas de matemática
 
-Participei de olimpíadas de matemática no ensino médio e na universidade. Fiz parte da equipe brasileira na Olimpíada Internacional de Matemática (IMO) em 2019 e 2020. Muitos dos materiais desta página estão em português.
+Participei de olimpíadas de matemática no ensino médio e na universidade. Fiz parte da equipe brasileira na Olimpíada Internacional de Matemática (IMO) em 2019 e 2020. Os materiais desta página estão em português.
 
 </div>
 
