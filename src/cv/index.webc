@@ -10,7 +10,7 @@ translated: true
 <header class="cv-header">
   <p class="cv-kicker">Curriculum Vitae</p>
   <h1 @text="$data.site.profile.name"></h1>
-  <p class="cv-affil"><span data-lang="en" lang="en">PhD student, Combinatorics &amp; Optimization, University of Waterloo</span><span data-lang="pt" lang="pt-BR">Doutorando em Combinatória e Otimização, University of Waterloo</span></p>
+  <p class="cv-affil"><span data-lang="en" lang="en">PhD student, Combinatorics &amp; Optimization, University of Waterloo</span><span data-lang="pt" lang="pt-BR">Doutorando em Combinatória &amp; Otimização, University of Waterloo</span></p>
   <p class="contacts"><span webc:for="l of $data.site.profile.contacts" :class="l.printOnly ? 'contact print-only' : 'contact'"><a :href="l.url" @text="l.label"></a></span></p>
 </header>
 
