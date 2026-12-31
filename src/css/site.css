@@ -262,10 +262,16 @@ summary:hover { color: var(--link); }
 }
 
 /* Translations: English unless the script picks Portuguese. */
-[data-lang="pt"] { display: none; }
-html[data-show="pt"] [data-lang="pt"] { display: revert; }
-html[data-show="pt"] [data-lang="en"] { display: none; }
+/* Only ever hides, so the shown language keeps its element's own display. */
+html:not([data-show="pt"]) [data-lang="pt"] { display: none !important; }
+html[data-show="pt"] [data-lang="en"] { display: none !important; }
 .switcher { text-align: right; margin: 0; }
+/* Inner pages: at the right of the back buttons' row */
+main:not(.home) { position: relative; }
+main:not(.home) > .switcher { position: absolute; top: 26px; right: 22px; }
+@media (max-width: 600px) {
+  main:not(.home) > .switcher { position: static; margin: -10px -6px 8px 0; }
+}
 .switcher button { font: inherit; font-size: 14px; border: 0; background: none; color: var(--muted); cursor: pointer; }
 html[data-show="en"] .switcher [data-pick="en"],
 html[data-show="pt"] .switcher [data-pick="pt"] { color: var(--ink); font-weight: 700; text-decoration: underline; }

@@ -1,12 +1,14 @@
 ---
 layout: base.webc
 title: Publications
+title_pt: Publicações
+translated: true
 ---
-<p class="back"><a href="/">&larr; Home</a></p>
-<h1>Publications</h1>
+<p class="back"><a href="/">&larr; <span data-lang="en" lang="en">Home</span><span data-lang="pt" lang="pt-BR">Início</span></a></p>
+<h1><span data-lang="en" lang="en">Publications</span><span data-lang="pt" lang="pt-BR">Publicações</span></h1>
 <template webc:for="area of $data.site.publicationAreas" webc:nokeep>
   <section :class="'pub-area ' + area.id">
-    <h2 :id="area.id" @text="area.label"></h2>
+    <h2 :id="area.id" @raw="area.label"></h2>
     <ol class="pubs">
       <template webc:for="p of area.items" webc:nokeep><pub-entry :@pub="p"></pub-entry></template>
     </ol>

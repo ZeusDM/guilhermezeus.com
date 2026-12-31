@@ -1,7 +1,7 @@
-<div><a webc:if="entry.url && (entry.sub.length || entry.across.length)" class="title" :href="entry.url" @raw="entry.titleHtml"></a><span webc:else class="title" @raw="entry.titleHtml"></span><span :class="entry.inline ? 'detail inline' : 'detail'" webc:for="d of entry.detail" @text="d"></span><link-list :@links="entry.links"></link-list></div><span class="when" @text="entry.date"></span>
-<ul class="across" webc:if="entry.across.length"><li webc:for="a of entry.across"><a webc:if="a.url" :href="a.url" @text="a.name"></a><span webc:else @text="a.name"></span><span class="sub-when" @text="a.when"></span></li></ul>
+<div><a webc:if="entry.url && (entry.sub.length || entry.across.length)" class="title" :href="entry.url" @raw="entry.titleHtml"></a><span webc:else class="title" @raw="entry.titleHtml"></span><span :class="entry.inline ? 'detail inline' : 'detail'" webc:for="d of entry.detail" @raw="d"></span><link-list :@links="entry.links"></link-list></div><span class="when" @raw="entry.date"></span>
+<ul class="across" webc:if="entry.across.length"><li webc:for="a of entry.across"><a webc:if="a.url" :href="a.url" @raw="a.name"></a><span webc:else @raw="a.name"></span><span class="sub-when" @raw="a.when"></span></li></ul>
 <div class="sub" webc:if="entry.sub.length">
   <div webc:for="group of entry.sub">
-    <ul><li webc:for="row of group.rows"><span><a webc:if="row.url" :href="row.url" @text="row.name"></a><span webc:else @text="row.name"></span><span class="note" webc:if="row.note" @text="row.note"></span></span><span class="sub-when" @text="row.when"></span></li></ul>
+    <ul><li webc:for="row of group.rows"><span><a webc:if="row.url" :href="row.url" @raw="row.name"></a><span webc:else @raw="row.name"></span><span class="note" webc:if="row.note" @raw="row.note"></span></span><span class="sub-when" @raw="row.when"></span></li></ul>
   </div>
 </div>

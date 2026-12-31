@@ -1,31 +1,32 @@
 ---js
 {
   layout: "base.webc",
+  translated: true,
   pagination: { data: "site.publications", size: 1, alias: "pub" },
   permalink: (data) => data.pub.url,
   eleventyComputed: { title: (data) => data.pub.titleText },
 }
 ---
 <p class="back">
-  <a href="/">&larr; Home</a>
-  <a href="/publications/">&larr; Publications</a>
+  <a href="/">&larr; <span data-lang="en" lang="en">Home</span><span data-lang="pt" lang="pt-BR">Início</span></a>
+  <a href="/publications/">&larr; <span data-lang="en" lang="en">Publications</span><span data-lang="pt" lang="pt-BR">Publicações</span></a>
 </p>
-<h1 @raw="$data.pub.titleHtml"></h1>
+<h1 lang="en" @raw="$data.pub.titleHtml"></h1>
 <p>
   <span @raw="$data.pub.citation.authors"></span><br>
-  <span @text="$data.pub.venue"></span>, <span @text="$data.pub.dateText"></span>
+  <span @raw="$data.pub.venue"></span>, <span @raw="$data.pub.dateText"></span>
 </p>
 <p class="actions"><link-list :@links="$data.pub.links"></link-list></p>
 
 <section webc:if="$data.pub.abstractHtml">
-  <h2>Abstract</h2>
-  <div class="prose" @raw="$data.pub.abstractHtml"></div>
+  <h2><span data-lang="en" lang="en">Abstract</span><span data-lang="pt" lang="pt-BR">Resumo</span></h2>
+  <div class="prose" lang="en" @raw="$data.pub.abstractHtml"></div>
 </section>
 
 <section webc:if="$data.pub.errata">
   <h2>Errata</h2>
-  <p><a :href="$data.pub.errata.source">Source in the repository</a></p>
-  <div class="prose" @raw="$data.pub.errata.html"></div>
+  <p><a :href="$data.pub.errata.source"><span data-lang="en" lang="en">Source in the repository</span><span data-lang="pt" lang="pt-BR">Fonte no repositório</span></a></p>
+  <div class="prose" lang="en" @raw="$data.pub.errata.html"></div>
 </section>
 
 <section webc:if="$data.pub.talks.length">
@@ -36,10 +37,10 @@
 </section>
 
 <section webc:if="$data.pub.versions.length">
-  <h2>Versions</h2>
+  <h2><span data-lang="en" lang="en">Versions</span><span data-lang="pt" lang="pt-BR">Versões</span></h2>
   <ul>
     <li webc:for="v of $data.pub.versions">
-      <a :href="v.link" @text="v.label"></a>, <span @text="v.dateText"></span>
+      <a :href="v.link" @raw="v.label"></a>, <span @raw="v.dateText"></span>
     </li>
   </ul>
 </section>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-show="en">
+<html lang="en" data-show="en" :data-title-pt="$data.title_pt ? `${$data.title_pt} · Guilherme Zeus Dantas e Moura` : false">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,7 +17,17 @@
       try { saved = localStorage.getItem("lang"); } catch {}
       const lang = pick(new URLSearchParams(location.search).get("lang")) || pick(saved)
         || (navigator.languages || []).map(pick).find(Boolean) || "en";
-      const show = (l) => { document.documentElement.dataset.show = l; document.documentElement.lang = l; };
+      // The tab title is text, not HTML, so it is swapped here.
+      let titleEn;
+      const show = (l) => {
+        const root = document.documentElement;
+        root.dataset.show = l;
+        root.lang = l === "pt" ? "pt-BR" : l;
+        const titlePt = root.dataset.titlePt;
+        if (!titlePt) return;
+        titleEn ??= document.title;
+        document.title = l === "pt" ? titlePt : titleEn;
+      };
       show(lang);
       addEventListener("click", (e) => {
         const l = e.target.dataset && e.target.dataset.pick;
@@ -32,6 +42,7 @@
   <!-- The front page lays out its own cards; every other page is one card. -->
   <template webc:if="$data.home" @raw="content" webc:nokeep></template>
   <main class="card" webc:else>
+    <lang-switcher webc:if="$data.translated"></lang-switcher>
     <template @raw="content" webc:nokeep></template>
   </main>
 </body>

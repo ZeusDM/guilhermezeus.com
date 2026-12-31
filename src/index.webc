@@ -4,10 +4,7 @@ translated: true
 home: true
 ---
 <main class="card home">
-  <p class="switcher">
-    <button type="button" data-pick="en" lang="en">English</button>
-    <button type="button" data-pick="pt" lang="pt">Português</button>
-  </p>
+  <lang-switcher></lang-switcher>
   <img class="photo" src="/img/me.jpg" :alt="$data.site.profile.name">
 
   <div class="intro">
@@ -16,26 +13,26 @@ home: true
         <button type="button" aria-label="How to cite my name" aria-describedby="name-note">?</button>
         <span class="tip" id="name-note" role="tooltip">
           <span data-lang="en" lang="en" @raw="$data.site.profile.name_note.en"></span>
-          <span data-lang="pt" lang="pt" @raw="$data.site.profile.name_note.pt"></span>
+          <span data-lang="pt" lang="pt-BR" @raw="$data.site.profile.name_note.pt"></span>
         </span>
       </span>
     </h1>
     <p class="affil">
       <span data-lang="en" lang="en" @raw="$data.site.profile.position.en"></span>
-      <span data-lang="pt" lang="pt" @raw="$data.site.profile.position.pt"></span>
+      <span data-lang="pt" lang="pt-BR" @raw="$data.site.profile.position.pt"></span>
       <a class="uw" :href="$data.site.profile.institution.url" @text="$data.site.profile.institution.name"></a>
     </p>
 
     <nav>
       <a class="button primary" href="/publications/">
-        <span data-lang="en" lang="en">Publications</span><span data-lang="pt" lang="pt">Publicações</span>
+        <span data-lang="en" lang="en">Publications</span><span data-lang="pt" lang="pt-BR">Publicações</span>
         <span aria-hidden="true">&rarr;</span>
       </a>
       <p class="doors">
         <a class="button cv" href="/cv/">CV</a>
-        <a class="button coursework" href="/coursework/"><span data-lang="en" lang="en">Coursework</span><span data-lang="pt" lang="pt">Disciplinas</span></a>
-        <a class="button olympiads" href="/olympiads/"><span data-lang="en" lang="en">Olympiads</span><span data-lang="pt" lang="pt">Olimpíadas</span></a>
-        <a class="button comps" href="https://comps.guilhermezeus.com/"><span data-lang="en" lang="en">Comprehensives</span><span data-lang="pt" lang="pt">Qualificação</span></a>
+        <a class="button coursework" href="/coursework/"><span data-lang="en" lang="en">Coursework</span><span data-lang="pt" lang="pt-BR">Disciplinas</span></a>
+        <a class="button olympiads" href="/olympiads/"><span data-lang="en" lang="en">Olympiads</span><span data-lang="pt" lang="pt-BR">Olimpíadas</span></a>
+        <a class="button comps" href="https://comps.guilhermezeus.com/"><span data-lang="en" lang="en">Comprehensives</span><span data-lang="pt" lang="pt-BR">Qualificação</span></a>
       </p>
     </nav>
   </div>
@@ -43,11 +40,11 @@ home: true
 
 <aside class="card about">
   <p class="bio" data-lang="en" lang="en" @raw="$data.site.profile.bio.en"></p>
-  <p class="bio" data-lang="pt" lang="pt" @raw="$data.site.profile.bio.pt"></p>
+  <p class="bio" data-lang="pt" lang="pt-BR" @raw="$data.site.profile.bio.pt"></p>
   <div class="addresses">
     <address>
       <template webc:for="l of $data.site.profile.address" webc:nokeep><span @text="l"></span><br></template>
-      <span data-lang="en" lang="en">Office</span><span data-lang="pt" lang="pt">Sala</span> <span @text="$data.site.profile.office"></span>
+      <span data-lang="en" lang="en">Office</span><span data-lang="pt" lang="pt-BR">Sala</span> <span @text="$data.site.profile.office"></span>
     </address>
     <p>
       <a webc:for="e of $data.site.profile.emails" :href="`mailto:${e}`" @text="e"></a>

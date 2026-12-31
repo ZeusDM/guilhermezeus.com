@@ -1,14 +1,16 @@
 ---
 layout: base.webc
 title: Coursework
+title_pt: Disciplinas
+translated: true
 ---
-<p class="back"><a href="/">&larr; Home</a></p>
-<h1>Coursework</h1>
+<p class="back"><a href="/">&larr; <span data-lang="en" lang="en">Home</span><span data-lang="pt" lang="pt-BR">Início</span></a></p>
+<h1><span data-lang="en" lang="en">Coursework</span><span data-lang="pt" lang="pt-BR">Disciplinas</span></h1>
 <ul class="lines">
   <template webc:for="c of $data.site.coursework.mathematics" webc:nokeep><course-line :@course="c"></course-line></template>
 </ul>
 <details class="more" webc:if="$data.site.coursework.more.length">
-  <summary>more</summary>
+  <summary><span data-lang="en" lang="en">more</span><span data-lang="pt" lang="pt-BR">mais</span></summary>
   <ul class="lines">
     <template webc:for="c of $data.site.coursework.more" webc:nokeep><course-line :@course="c"></course-line></template>
   </ul>

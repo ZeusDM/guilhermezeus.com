@@ -1,15 +1,16 @@
 ---
 layout: base.webc
 title: CV
+translated: true
 ---
-<p class="back"><a href="/">&larr; Home</a></p>
+<p class="back"><a href="/">&larr; <span data-lang="en" lang="en">Home</span><span data-lang="pt" lang="pt-BR">Início</span></a></p>
 <nav class="cv-toc" aria-label="CV sections">
-  <a webc:for="j of $data.site.cvJumpLinks" :href="`#${j.id}`" @text="j.label"></a>
+  <a webc:for="j of $data.site.cvJumpLinks" :href="`#${j.id}`" @raw="j.label"></a>
 </nav>
 <header class="cv-header">
   <p class="cv-kicker">Curriculum Vitae</p>
   <h1 @text="$data.site.profile.name"></h1>
-  <p class="cv-affil">PhD student, Combinatorics &amp; Optimization, University of Waterloo</p>
+  <p class="cv-affil"><span data-lang="en" lang="en">PhD student, Combinatorics &amp; Optimization, University of Waterloo</span><span data-lang="pt" lang="pt-BR">Doutorando em Combinatória e Otimização, University of Waterloo</span></p>
   <p class="contacts"><span webc:for="l of $data.site.profile.contacts" :class="l.printOnly ? 'contact print-only' : 'contact'"><a :href="l.url" @text="l.label"></a></span></p>
 </header>
 
@@ -29,7 +30,7 @@ title: CV
   <template webc:for="s of $data.site.cvSections.after" webc:nokeep><cv-section :@section="s"></cv-section></template>
 
   <section id="languages">
-    <h2>Languages</h2>
-    <p @text="$data.site.profile.languages"></p>
+    <h2><span data-lang="en" lang="en">Languages</span><span data-lang="pt" lang="pt-BR">Idiomas</span></h2>
+    <p @raw="$data.site.profile.languages"></p>
   </section>
 </div>

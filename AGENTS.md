@@ -11,8 +11,11 @@ This repo is public: never commit private material to it.
 - Personal details (bio, addresses, links) come from `profile.yaml` in the records repo. Don't hardcode them.
 - Text fields allow math plus the fixed LaTeX subset in `lib/latex.js`. Don't add commands to it without being asked.
 - Files with permanent addresses (PDFs, photo) live in `static/`. Never rename or remove one.
-- A translated page sets `translated: true` and writes each block twice, with `data-lang` and `lang`
-  set to `en` and `pt`. Untranslated pages have neither.
+- Every page is in English and Brazilian Portuguese. It sets `translated: true` (plus `title_pt`
+  if the title differs) and writes each block twice: `data-lang="en" lang="en"` and
+  `data-lang="pt" lang="pt-BR"`. In `lib/views.js`, use `bi()` from `lib/i18n.js`.
+- Record values are translated by `translations/pt-BR.yaml` in the records repo. Paper and talk
+  titles, abstracts, errata and proper names of conferences and institutions stay in English.
 - Errata are fetched from the publication's GitHub repo at build time (`lib/errata.js`), so
   `npm run build` needs network access.
 - Fonts are self-hosted from `@fontsource` packages (`src/css/fonts.css`): Space Grotesk for headings,
