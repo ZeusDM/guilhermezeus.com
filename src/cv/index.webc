@@ -1,6 +1,7 @@
 ---
 layout: base.webc
 title: CV
+description: Curriculum Vitae of Guilherme Zeus Dantas e Moura, PhD student in Combinatorics & Optimization at the University of Waterloo.
 translated: true
 ---
 <p class="back"><a href="/">&larr; <span data-lang="en" lang="en">Home</span><span data-lang="pt" lang="pt-BR">Início</span></a></p>

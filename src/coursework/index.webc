@@ -2,6 +2,7 @@
 layout: base.webc
 title: Coursework
 title_pt: Disciplinas
+description: Graduate and undergraduate coursework of Guilherme Zeus Dantas e Moura.
 translated: true
 ---
 <p class="back"><a href="/">&larr; <span data-lang="en" lang="en">Home</span><span data-lang="pt" lang="pt-BR">Início</span></a></p>

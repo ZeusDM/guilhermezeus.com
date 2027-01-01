@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="/favicon.ico">
   <title @text="$data.title ? `${$data.title} · Guilherme Zeus Dantas e Moura` : 'Guilherme Zeus Dantas e Moura'"></title>
+  <meta name="robots" content="noindex" webc:if="$data.noindex">
+  <link rel="canonical" :href="`https://guilhermezeus.com${$data.page.url}`" webc:if="!$data.noindex && $data.page?.url">
+  <meta name="description" :content="$data.description" webc:if="$data.description">
+  <meta property="og:title" :content="$data.title ? `${$data.title} · Guilherme Zeus Dantas e Moura` : 'Guilherme Zeus Dantas e Moura'" webc:if="!$data.noindex">
+  <meta property="og:type" :content="$data.og_type || 'website'" webc:if="!$data.noindex">
+  <meta property="og:url" :content="`https://guilhermezeus.com${$data.page.url}`" webc:if="!$data.noindex && $data.page?.url">
+  <meta property="og:description" :content="$data.description" webc:if="!$data.noindex && $data.description">
+  <meta property="og:image" :content="$data.og_image || 'https://guilhermezeus.com/img/me.jpg'" webc:if="!$data.noindex">
+  <meta name="twitter:card" content="summary" webc:if="!$data.noindex">
   <link rel="stylesheet" href="/css/katex.min.css" webc:keep>
   <link rel="stylesheet" href="/css/fonts.css" webc:keep>
   <link rel="stylesheet" href="/css/site.css" webc:keep>

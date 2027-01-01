@@ -1,7 +1,12 @@
----
-layout: base.webc
-translated: true
-home: true
+---js
+{
+  layout: "base.webc",
+  translated: true,
+  home: true,
+  eleventyComputed: {
+    description: (data) => (data.site.profile.bio?.en || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").replace(/\s+([,.;:!?])/g, "$1").trim(),
+  },
+}
 ---
 <main class="card home">
   <lang-switcher></lang-switcher>

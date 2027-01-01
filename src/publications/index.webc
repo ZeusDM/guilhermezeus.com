@@ -2,6 +2,7 @@
 layout: base.webc
 title: Publications
 title_pt: Publicações
+description: Publications, preprints, and theses by Guilherme Zeus Dantas e Moura.
 translated: true
 ---
 <p class="back"><a href="/">&larr; <span data-lang="en" lang="en">Home</span><span data-lang="pt" lang="pt-BR">Início</span></a></p>

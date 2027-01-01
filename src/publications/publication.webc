@@ -4,7 +4,15 @@
   translated: true,
   pagination: { data: "site.publications", size: 1, alias: "pub" },
   permalink: (data) => data.pub.url,
-  eleventyComputed: { title: (data) => data.pub.titleText },
+  eleventyComputed: {
+    title: (data) => data.pub.titleText,
+    description: (data) => {
+      const plain = (data.pub.abstractHtml || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").replace(/\s+([,.;:!?])/g, "$1").trim();
+      if (plain) return plain.length > 200 ? `${plain.slice(0, 197).trimEnd()}…` : plain;
+      return `${data.pub.titleText}.`;
+    },
+    og_type: () => "article",
+  },
 }
 ---
 <p class="back">
@@ -47,6 +55,43 @@
 </section>
 
 <section>
-  <h2>BibTeX</h2>
-  <pre><code @text="$data.pub.bibtex"></code></pre>
+  <div class="bibtex-heading">
+    <h2>BibTeX</h2>
+    <button class="copy-bibtex" type="button">
+      <svg class="copy-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M5 5V2.5A1.5 1.5 0 0 1 6.5 1h7A1.5 1.5 0 0 1 15 2.5v8a1.5 1.5 0 0 1-1.5 1.5H11M2.5 4h7A1.5 1.5 0 0 1 11 5.5v8A1.5 1.5 0 0 1 9.5 15h-7A1.5 1.5 0 0 1 1 13.5v-8A1.5 1.5 0 0 1 2.5 4Z"/></svg>
+      <svg class="check-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="m2.5 8.5 3.5 3 7.5-7"/></svg>
+      <span class="visually-hidden" data-lang="en" lang="en">Copy BibTeX</span>
+      <span class="visually-hidden" data-lang="pt" lang="pt-BR">Copiar BibTeX</span>
+    </button>
+    <span class="copy-status" role="status" aria-live="polite"></span>
+  </div>
+  <pre><code class="bibtex" @text="$data.pub.bibtex"></code></pre>
 </section>
+
+<script webc:keep>
+  (() => {
+    const button = document.querySelector(".copy-bibtex");
+    const code = document.querySelector(".bibtex");
+    const status = document.querySelector(".copy-status");
+    let resetTimer;
+
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        button.classList.add("copied");
+        status.textContent = document.documentElement.dataset.show === "pt"
+          ? "Copiado para a área de transferência."
+          : "Copied to clipboard.";
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          button.classList.remove("copied");
+          status.textContent = "";
+        }, 1600);
+      } catch {
+        status.textContent = document.documentElement.dataset.show === "pt"
+          ? "Não foi possível copiar. Selecione e copie o texto manualmente."
+          : "Could not copy. Select and copy the text manually.";
+      }
+    });
+  })();
+</script>

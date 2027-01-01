@@ -2,6 +2,7 @@
 layout: base.webc
 title: Math Olympiad Resources
 title_pt: Material para olimpíadas de matemática
+description: Math olympiad problem sets and notes in Brazilian Portuguese by Guilherme Zeus Dantas e Moura.
 translated: true
 ---
 <p class="back"><a href="/">&larr; <span data-lang="en" lang="en">Home</span><span data-lang="pt" lang="pt-BR">Início</span></a></p>

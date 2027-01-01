@@ -1,0 +1,19 @@
+---
+layout: base.webc
+title: Page not found
+title_pt: Página não encontrada
+translated: true
+noindex: true
+permalink: /404.html
+eleventyExcludeFromCollections: true
+---
+<p class="back"><a href="/">&larr; <span data-lang="en" lang="en">Home</span><span data-lang="pt" lang="pt-BR">Início</span></a></p>
+<h1><span data-lang="en" lang="en">Page not found</span><span data-lang="pt" lang="pt-BR">Página não encontrada</span></h1>
+<p>
+  <span data-lang="en" lang="en">This page doesn’t exist or may have moved.</span>
+  <span data-lang="pt" lang="pt-BR">Esta página não existe ou pode ter mudado de endereço.</span>
+</p>
+<p class="actions">
+  <a href="/"><span data-lang="en" lang="en">Home</span><span data-lang="pt" lang="pt-BR">Início</span></a>
+  <a href="/publications/"><span data-lang="en" lang="en">Publications</span><span data-lang="pt" lang="pt-BR">Publicações</span></a>
+</p>

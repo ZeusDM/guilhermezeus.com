@@ -167,6 +167,24 @@ pre {
   background: var(--paper); border: 1.5px solid var(--ink); padding: 10px 12px;
   font: 13px/1.45 var(--mono); overflow-x: auto; white-space: pre-wrap;
 }
+.bibtex-heading { display: flex; align-items: center; gap: 10px; }
+.bibtex-heading h2 { flex: 1; }
+.copy-bibtex {
+  display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 30px; padding: 4px;
+  border: 1.5px solid var(--ink); background: var(--card); color: var(--ink);
+  cursor: pointer;
+}
+.copy-bibtex:hover { background: var(--yellow); }
+.copy-bibtex svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.copy-bibtex .check-icon { display: none; }
+.copy-bibtex.copied .copy-icon { display: none; }
+.copy-bibtex.copied .check-icon { display: block; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.copy-status { font-size: 13px; color: var(--muted); }
+.copy-status:empty { display: none; }
 /* CV: what on the left (title bold, detail quieter), when on the right.
    A row with one destination is a link as a whole. */
 .lines > li { border-bottom: 1px solid var(--rule); }
